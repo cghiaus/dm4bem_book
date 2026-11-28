@@ -435,10 +435,10 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z1">Pressure pi0 at z0, pressure pi1 at z1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z1">Pressure pi0 at z1, pressure pi1 at z1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z2">Pressure pi0 at z0, pressure pi1 at z2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z2">Pressure pi0 at z1, pressure pi1 at z2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z1">Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₁</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z1">Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₁</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z2">Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₂</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z2">Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₂</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-the-mass-balance">Verify the mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#volumetric-flow-rates">Volumetric flow rates</a></li>
 </ul>
@@ -659,7 +659,7 @@ p = (A^T G A)^{-1}(A^T G b + f)\\
 <section id="solutions">
 <h2>Solutions<a class="headerlink" href="#solutions" title="Permalink to this heading">#</a></h2>
 <section id="pressure-pi0-at-z0-pressure-pi1-at-z1">
-<h3>Pressure pi0 at z0, pressure pi1 at z1<a class="headerlink" href="#pressure-pi0-at-z0-pressure-pi1-at-z1" title="Permalink to this heading">#</a></h3>
+<h3>Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₁<a class="headerlink" href="#pressure-pi0-at-z0-pressure-pi1-at-z1" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># (a) pressure pi0 at z0, pressure pi1 at z1</span>
@@ -679,7 +679,7 @@ Mass flow rate: [152.44 152.44  87.56] kg/h
 </div>
 </section>
 <section id="pressure-pi0-at-z1-pressure-pi1-at-z1">
-<h3>Pressure pi0 at z1, pressure pi1 at z1<a class="headerlink" href="#pressure-pi0-at-z1-pressure-pi1-at-z1" title="Permalink to this heading">#</a></h3>
+<h3>Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₁<a class="headerlink" href="#pressure-pi0-at-z1-pressure-pi1-at-z1" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># (b) pressure pi0 at z1, pressure pi1 at z1</span>
@@ -699,7 +699,7 @@ Mass flow rate: [152.44 152.44  87.56] kg/h
 </div>
 </section>
 <section id="pressure-pi0-at-z0-pressure-pi1-at-z2">
-<h3>Pressure pi0 at z0, pressure pi1 at z2<a class="headerlink" href="#pressure-pi0-at-z0-pressure-pi1-at-z2" title="Permalink to this heading">#</a></h3>
+<h3>Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₂<a class="headerlink" href="#pressure-pi0-at-z0-pressure-pi1-at-z2" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># (c) pressure pi0 at z0, pressure pi1 at z2</span>
@@ -719,7 +719,7 @@ Mass flow rate: [152.44 152.44  87.56] kg/h
 </div>
 </section>
 <section id="pressure-pi0-at-z1-pressure-pi1-at-z2">
-<h3>Pressure pi0 at z1, pressure pi1 at z2<a class="headerlink" href="#pressure-pi0-at-z1-pressure-pi1-at-z2" title="Permalink to this heading">#</a></h3>
+<h3>Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₂<a class="headerlink" href="#pressure-pi0-at-z1-pressure-pi1-at-z2" title="Permalink to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># (d) pressure pi0 at z1, pressure pi1 at z2</span>
@@ -1018,10 +1018,10 @@ Error in mass balance: [-1.18914600e-12 -1.35072509e-13]kg/s
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">Solutions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z1">Pressure pi0 at z0, pressure pi1 at z1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z1">Pressure pi0 at z1, pressure pi1 at z1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z2">Pressure pi0 at z0, pressure pi1 at z2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z2">Pressure pi0 at z1, pressure pi1 at z2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z1">Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₁</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z1">Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₁</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z0-pressure-pi1-at-z2">Pressure pᵢ₀ at z₀, pressure pᵢ₁ at z₂</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pressure-pi0-at-z1-pressure-pi1-at-z2">Pressure pᵢ₀ at z₁, pressure pᵢ₁ at z₂</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-the-mass-balance">Verify the mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#volumetric-flow-rates">Volumetric flow rates</a></li>
 </ul>
