@@ -4,7 +4,7 @@
 
 The difficulty in solving the airflow network comes from the dependence of the conductance matrix $G$ on the unknown pressure differences.
 
-The fixed-point method addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.
+The [fixed-point method](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) implemented in `dm4bem.flow_network_fixed_point()` addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.
 
 The procedure is:
 
@@ -14,7 +14,7 @@ The procedure is:
 4. Define the upstream air density for each branch.
 5. Define the mass-balance.
 6. Iterations:
-    - Calculate pressure differences, select upstream density, calculate conductances;
+    - calculate pressure differences, select upstream density, calculate conductances;
     - solve the linear system for pressure;
     - under-relaxation update of pressures;
     - calculate the mass flows;
