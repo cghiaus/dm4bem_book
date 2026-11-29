@@ -160,7 +160,7 @@ $$K_{i,j} \approx 0.84 \times A$$
 
 with units m³/(s·Pa⁰·⁵).
 
-For example, a window with an open area of $1 \mathrm{ m}^2$ would have a flow coefficient $K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5})$.
+For example, a window with an open area of $1 \mathrm{ m}^2$ would have a flow coefficient $K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5})$.
 
 
 
