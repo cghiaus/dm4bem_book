@@ -433,7 +433,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-forfor-large-openings">Flow coefficient forfor large openings</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
@@ -612,16 +612,17 @@ change sign, causing the flow direction to reverse.</p>
 </table>
 <p>Here is the explanation formatted in Markdown, with properly rendered mathematical equations:</p>
 </section>
-<section id="flow-coefficient-forfor-large-openings">
-<h4>Flow coefficient forfor large openings<a class="headerlink" href="#flow-coefficient-forfor-large-openings" title="Permalink to this heading">#</a></h4>
+<section id="flow-coefficient-for-large-openings">
+<h4>Flow coefficient for large openings<a class="headerlink" href="#flow-coefficient-for-large-openings" title="Permalink to this heading">#</a></h4>
 <p>For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent
 <span class="math notranslate nohighlight">\(n\)</span> is 0.5 (not the typical 0.65 for cracks), and the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> is directly proportional to the opening area.</p>
 <p>The standard orifice equation for turbulent flow is:</p>
 <div class="math notranslate nohighlight">
 \[\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}\]</div>
 <p>For a large opening, in the constitutive law <span class="math notranslate nohighlight">\(n = 0.5\)</span>
-and
-$<span class="math notranslate nohighlight">\(K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}\)</span>$</p>
+and</p>
+<div class="math notranslate nohighlight">
+\[K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}\]</div>
 <p>where:</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(C_d\)</span>: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window), a common value is 0.65.</p></li>
@@ -1300,7 +1301,7 @@ direction reverses and a different upstream density applies.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-forfor-large-openings">Flow coefficient forfor large openings</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>

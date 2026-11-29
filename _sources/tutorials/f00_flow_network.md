@@ -132,7 +132,7 @@ The values for unit of surface area of the flow coefficient $K_{ij}$ for windows
 
 Here is the explanation formatted in Markdown, with properly rendered mathematical equations:
 
-#### Flow coefficient forfor large openings
+#### Flow coefficient for large openings
 
 For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent 
 $n$ is 0.5 (not the typical 0.65 for cracks), and the flow coefficient $K_{ij}$ is directly proportional to the opening area.
@@ -143,6 +143,7 @@ $$\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}$$
 
 For a large opening, in the constitutive law $n = 0.5$
 and 
+
 $$K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}$$
 
 where:
