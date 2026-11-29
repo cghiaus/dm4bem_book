@@ -431,7 +431,11 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-principles-balance-equations-and-constitutive-laws">Physical principles: balance equations and constitutive laws</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-forfor-large-openings">Flow coefficient forfor large openings</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-air-density">Upstream air density</a></li>
 </ul>
@@ -565,9 +569,9 @@ pressure difference across the opening:</p>
 \[\dot{V}_{ij} = K_{ij} \operatorname{sign} (\Delta p_{ij}) |\Delta p_{ij}|^{n_{ij}}\]</div>
 <p>where:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(\dot{V}_{ij}\)</span> is the volumetric flow rate, <span class="math notranslate nohighlight">\(m^3/h\)</span>;</p></li>
-<li><p><span class="math notranslate nohighlight">\(K_{ij}\)</span> is the flow coefficient, <span class="math notranslate nohighlight">\(m^3 /(h·Pa^{n_{ij}})\)</span>;</p></li>
-<li><p><span class="math notranslate nohighlight">\(\Delta p_{ij}\)</span> is the pressure difference across the branch, <span class="math notranslate nohighlight">\(Pa\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dot{V}_{ij}\)</span> is the volumetric flow rate, <span class="math notranslate nohighlight">\(\mathrm{m^3/h}\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(K_{ij}\)</span> is the flow coefficient, <span class="math notranslate nohighlight">\(\mathrm{m^3 /(h·Pa^{n_{ij}})}\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta p_{ij}\)</span> is the pressure difference across the branch, <span class="math notranslate nohighlight">\(\mathrm{Pa}\)</span>;</p></li>
 <li><p><span class="math notranslate nohighlight">\(n_{ij}\)</span> is the flow exponent, with <span class="math notranslate nohighlight">\(0 &lt; n_{ij} \leq 1\)</span>;</p></li>
 <li><p><span class="math notranslate nohighlight">\(\operatorname{sign} (\Delta p_{ij})\)</span> indicates the direction of the flow.</p></li>
 </ul>
@@ -579,6 +583,8 @@ flow regime. Typical values include (<a class="reference external" href="https:/
 </ul>
 <p>The <span class="math notranslate nohighlight">\(\operatorname{sign}\)</span> function is essential because the pressure difference can
 change sign, causing the flow direction to reverse.</p>
+<section id="flow-coefficient-for-closed-windows-and-doors">
+<h4>Flow coefficient for closed windows and doors<a class="headerlink" href="#flow-coefficient-for-closed-windows-and-doors" title="Permalink to this heading">#</a></h4>
 <p>The values for unit of surface area of the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> for windows and doors (both external and internals) are given by EN 12207:2016 standard for 4 classes.</p>
 <blockquote>
 <div><p>Table 1. Flow coefficient per unit of surface area for classes of windows and doors (adapted from EN 12207:2016).</p>
@@ -586,7 +592,7 @@ change sign, causing the flow direction to reverse.</p>
 <table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Class</p></th>
-<th class="head"><p>Flow coefficient, K / [m³/(h·Pa^(2/3)·m²)]</p></th>
+<th class="head"><p>Flow coefficient, K / [m³/(h·Pa⁰·⁶⁶·m²)]</p></th>
 </tr>
 </thead>
 <tbody>
@@ -604,6 +610,33 @@ change sign, causing the flow direction to reverse.</p>
 </tr>
 </tbody>
 </table>
+<p>Here is the explanation formatted in Markdown, with properly rendered mathematical equations:</p>
+</section>
+<section id="flow-coefficient-forfor-large-openings">
+<h4>Flow coefficient forfor large openings<a class="headerlink" href="#flow-coefficient-forfor-large-openings" title="Permalink to this heading">#</a></h4>
+<p>For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent
+<span class="math notranslate nohighlight">\(n\)</span> is 0.5 (not the typical 0.65 for cracks), and the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> is directly proportional to the opening area.</p>
+<p>The standard orifice equation for turbulent flow is:</p>
+<div class="math notranslate nohighlight">
+\[\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}\]</div>
+<p>For a large opening, in the constitutive law <span class="math notranslate nohighlight">\(n = 0.5\)</span>
+and
+$<span class="math notranslate nohighlight">\(K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}\)</span>$</p>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C_d\)</span>: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window), a common value is 0.65.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span>: effective open area of the window/door, m².</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span>: air density.</p></li>
+</ul>
+<p>Using standard air density <span class="math notranslate nohighlight">\(\rho = 1.2 \, \mathrm{kg/m}^3\)</span> and <span class="math notranslate nohighlight">\(C_d = 0.65\)</span>, the formula simplifies to:</p>
+<div class="math notranslate nohighlight">
+\[ K_{i,j} \approx 0.65 \times A \times \sqrt{\frac{2}{1.2}} \approx 0.84 \, A \]</div>
+<p>For a large opening, an estimate is</p>
+<div class="math notranslate nohighlight">
+\[K_{i,j} \approx 0.84 \times A\]</div>
+<p>with units m³/(s·Pa⁰·⁵).</p>
+<p>For example, a window with an open area of <span class="math notranslate nohighlight">\(1 \mathrm{ m}^2\)</span> would have a flow coefficient <span class="math notranslate nohighlight">\(K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5})\)</span>.</p>
+</section>
 </section>
 <section id="relationship-between-mass-flow-and-volumetric-flow">
 <h3>Relationship between mass flow and volumetric flow<a class="headerlink" href="#relationship-between-mass-flow-and-volumetric-flow" title="Permalink to this heading">#</a></h3>
@@ -661,7 +694,7 @@ pressure at a particular façade location is commonly expressed as</p>
 <li><p><span class="math notranslate nohighlight">\(\rho_e\)</span> is the outdoor air density, kg/m³;</p></li>
 <li><p><span class="math notranslate nohighlight">\(v\)</span> is the wind velocity, m/s.</p></li>
 </ul>
-<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F; ). Tables 2 and 3 <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, M. W. (1996)</a> give wind pressure coeffients for the four facades of a building as a function of wind angle for different heights of the building and exposers</p>
+<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, M. W. (1996)</a> give wind pressure coeffients for the four facades of a building as a function of wind angle for different heights of the building and exposers</p>
 <p><img alt="wind_angle" src="../_images/f00_wind_angle.png" /></p>
 <blockquote>
 <div><p>Figure 1. Wind angle for Tables 2 and 3.</p>
@@ -1265,7 +1298,11 @@ direction reverses and a different upstream density applies.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-principles-balance-equations-and-constitutive-laws">Physical principles: balance equations and constitutive laws</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-forfor-large-openings">Flow coefficient forfor large openings</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-air-density">Upstream air density</a></li>
 </ul>
