@@ -431,7 +431,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-principles-balance-equations-and-constitutive-laws">Physical principles: balance equations and constitutive laws</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-volumetric-flow-and-pressure-difference">Nonlinear constitutive law: volumetric flow and pressure difference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-air-density">Upstream air density</a></li>
 </ul>
@@ -470,7 +470,7 @@ document.write(`
 <h3>Sources<a class="headerlink" href="#sources" title="Permalink to this heading">#</a></h3>
 <section id="pressure-sources">
 <h4>Pressure sources<a class="headerlink" href="#pressure-sources" title="Permalink to this heading">#</a></h4>
-<p>Pressure sources <a class="reference external" href="https://ia802804.us.archive.org/23/items/ashraehandbook2017hvacfundamentalssi/2017%2C%20ashrae%20fundamental%20handbook%20SI.pdf">(Rock et al. 2017)</a>:</p>
+<p>Pressure sources (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>:</p>
 <ul class="simple">
 <li><p>stack pressure: <span class="math notranslate nohighlight">\(P_s = P_0 - \rho \, g \, z\)</span></p></li>
 <li><p>wind pressure: <span class="math notranslate nohighlight">\(P_w = C_p \frac{1}{2} \rho_o \, v^2\)</span></p></li>
@@ -495,7 +495,7 @@ document.write(`
 </section>
 <section id="constitutive-equation">
 <h3>Constitutive equation<a class="headerlink" href="#constitutive-equation" title="Permalink to this heading">#</a></h3>
-<p>Each opening of a building can be modelled by a <a class="reference external" href="https://en.m.wikipedia.org/wiki/Constitutive_equation">constitutive equation</a> or power law <a class="reference external" href="https://ia802804.us.archive.org/23/items/ashraehandbook2017hvacfundamentalssi/2017%2C%20ashrae%20fundamental%20handbook%20SI.pdf">(Rock et al. 2017)</a>:</p>
+<p>Each opening of a building can be modelled by a <a class="reference external" href="https://en.m.wikipedia.org/wiki/Constitutive_equation">constitutive equation</a> or power law (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>:</p>
 <div class="math notranslate nohighlight">
 \[ \dot V_{i,j} = K_{i,j} \, \Delta P^n_{i,j} = K_{i,j} \, (P_i - P_j)^n\]</div>
 <p>where:</p>
@@ -505,7 +505,7 @@ document.write(`
 <li><p><span class="math notranslate nohighlight">\(K_{i,j}\)</span> flow coefficient, m³/(s·Paⁿ)</p></li>
 </ul>
 <p>The values of the pressure exponent <span class="math notranslate nohighlight">\(n\)</span> and flow coefficient <span class="math notranslate nohighlight">\(K_{i,j}\)</span> can be obtained experimentally by using the <a class="reference external" href="https://en.wikipedia.org/wiki/Blower_door">blower door</a> test presented in section <a class="reference external" href="https://cghiaus.github.io/dm4bem_book/tutorials/f07_Blow_door.html">Blower door building air leakage test
-</a>.</p>
+</a>. Standard values of permeabilities are given by regulations (</p>
 </section>
 <section id="mass-conservation-equation">
 <h3>Mass conservation equation<a class="headerlink" href="#mass-conservation-equation" title="Permalink to this heading">#</a></h3>
@@ -556,8 +556,8 @@ at internal nodes (kg/s).</p></li>
 </ul>
 <p>The balance equations express the fact that air cannot accumulate at a pressure node in a steady-state airflow network.</p>
 </section>
-<section id="nonlinear-constitutive-law-volumetric-flow-and-pressure-difference">
-<h3>Nonlinear constitutive law: volumetric flow and pressure difference<a class="headerlink" href="#nonlinear-constitutive-law-volumetric-flow-and-pressure-difference" title="Permalink to this heading">#</a></h3>
+<section id="nonlinear-constitutive-law-for-volumetric-flow">
+<h3>Nonlinear constitutive law for volumetric flow<a class="headerlink" href="#nonlinear-constitutive-law-for-volumetric-flow" title="Permalink to this heading">#</a></h3>
 <p>The airflow through an opening or leakage path is commonly described by
 a power-law relationship between the volumetric flow rate and the
 pressure difference across the opening:</p>
@@ -579,6 +579,31 @@ flow regime. Typical values include (<a class="reference external" href="https:/
 </ul>
 <p>The <span class="math notranslate nohighlight">\(\operatorname{sign}\)</span> function is essential because the pressure difference can
 change sign, causing the flow direction to reverse.</p>
+<p>The values for unit of surface area of the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> for windows and doors (both external and internals) are given by EN 12207:2016 standard for 4 classes.</p>
+<blockquote>
+<div><p>Table 1. Flow coefficient per unit of surface area for classes of windows and doors (adapted from EN 12207:2016).</p>
+</div></blockquote>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Flow coefficient, K / [m³/(h·Pa^(2/3)·m²)]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>2.321</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>1.253</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>0.418</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>0.139</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="relationship-between-mass-flow-and-volumetric-flow">
 <h3>Relationship between mass flow and volumetric flow<a class="headerlink" href="#relationship-between-mass-flow-and-volumetric-flow" title="Permalink to this heading">#</a></h3>
@@ -636,7 +661,365 @@ pressure at a particular façade location is commonly expressed as</p>
 <li><p><span class="math notranslate nohighlight">\(\rho_e\)</span> is the outdoor air density, kg/m³;</p></li>
 <li><p><span class="math notranslate nohighlight">\(v\)</span> is the wind velocity, m/s.</p></li>
 </ul>
-<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F).</p>
+<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F). Wind pressure coeffients are given for the four facades of a building as a function of wind angle for different heights of the building and exposers, see Tables 2 and 3 <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, M. W. (1996)</a>.</p>
+<p><img alt="wind_angle" src="../_images/f00_wind_angle.png" /></p>
+<blockquote>
+<div><p>Figure 1. Wind angle for Tables 2 and 3.</p>
+</div></blockquote>
+<blockquote>
+<div><p>Table 2. Wind pressure coefficeints for exposed low-rise buildings (up to 3 storeys), length to width ratio 1:1 (wind speed at building height) (Orme, M., &amp; Leksmono, N. (2002))</p>
+</div></blockquote>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Location</p></th>
+<th class="head text-left"><p></p></th>
+<th class="head text-right"><p>Wind angle</p></th>
+<th class="head text-center"><p>0°</p></th>
+<th class="head text-center"><p>45°</p></th>
+<th class="head text-center"><p>90°</p></th>
+<th class="head text-center"><p>135°</p></th>
+<th class="head text-center"><p>180°</p></th>
+<th class="head text-center"><p>225°</p></th>
+<th class="head text-center"><p>270°</p></th>
+<th class="head text-center"><p>315°</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Face 1</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>0.7</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.2</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>0.35</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Face 2</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.2</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>0.7</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Face 3</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>0.7</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.2</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Face 4</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.2</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>0.35</p></td>
+<td class="text-center"><p>0.7</p></td>
+<td class="text-center"><p>0.35</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Roof (&lt;10° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.8</p></td>
+<td class="text-center"><p>-0.7</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.7</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.7</p></td>
+<td class="text-center"><p>-0.8</p></td>
+<td class="text-center"><p>-0.7</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Roof (10-30° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Roof (&gt;30° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.1</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.1</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.6</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>Table 3. Wind pressure coefficeints for low-rise buildings (up to 3 storeys) surrounded by ostructions equal to theheight of the building, length to width ratio 1:1 (wind speed at building height) (Orme, M., &amp; Leksmono, N. (2002))</p>
+</div></blockquote>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Location</p></th>
+<th class="head text-left"><p></p></th>
+<th class="head text-right"><p>Wind angle</p></th>
+<th class="head text-center"><p>0°</p></th>
+<th class="head text-center"><p>45°</p></th>
+<th class="head text-center"><p>90°</p></th>
+<th class="head text-center"><p>135°</p></th>
+<th class="head text-center"><p>180°</p></th>
+<th class="head text-center"><p>225°</p></th>
+<th class="head text-center"><p>270°</p></th>
+<th class="head text-center"><p>315°</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Face 1</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>0.2</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Face 2</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>0.2</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Face 3</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>0.2</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Face 4</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.25</p></td>
+<td class="text-center"><p>0.05</p></td>
+<td class="text-center"><p>0.2</p></td>
+<td class="text-center"><p>0.05</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Roof (&lt;10° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Roof (10-30° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Roof (&gt;30° pitch)</p></td>
+<td class="text-left"><p>Front</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Rear</p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.4</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>0.25</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Average</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-center"><p>-0.08</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.08</p></td>
+<td class="text-center"><p>-0.3</p></td>
+<td class="text-center"><p>-0.5</p></td>
+<td class="text-center"><p>-0.3</p></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Static pressure</strong></p>
 <p>The hydrostatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
 between a reference height and a height <span class="math notranslate nohighlight">\(z\)</span> is</p>
@@ -797,6 +1180,8 @@ direction reverses and a different upstream density applies.</p>
 <h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme, M., &amp; Leksmono, N. (2002)</a>. AIVC Guide 5: Ventilation modelling data guide. International Energy Agency, Air Infiltration Ventilation Center. AIC-GUI, 5.</p></li>
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, M. W. (1996)</a> A guide to energy efficient ventilation. International Energy Agency, Air Infiltration Ventilation Center.</p></li>
+<li><p><a class="reference external" href="https://www.en-standard.eu/bs-en-12207-2016-windows-and-doors-air-permeability-classification/?gad_source=1&amp;amp;gad_campaignid=23589929400&amp;amp;gbraid=0AAAAAD6CNv-l8ZcZ0QdjnoAG2Pj7ayjKt&amp;amp;gclid=CjwKCAiAt6_YBhA7EiwAeGntHG1aL_qprr9KTjJ7vmlX7lwmMyUjJG0-podr2MTWfbOzGSuBkVFtthoCCgwQAvD_BwE">EN 12207 (2016)</a> Windows and doors – Air permeability – Classification. CEN</p></li>
 </ol>
 </section>
 <div class="toctree-wrapper compound">
@@ -879,7 +1264,7 @@ direction reverses and a different upstream density applies.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-principles-balance-equations-and-constitutive-laws">Physical principles: balance equations and constitutive laws</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-volumetric-flow-and-pressure-difference">Nonlinear constitutive law: volumetric flow and pressure difference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upstream-air-density">Upstream air density</a></li>
 </ul>

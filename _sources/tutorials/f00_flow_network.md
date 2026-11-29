@@ -7,7 +7,7 @@ This chapter deals with modeling airflow using flow networks, which are similar 
 ### Sources
 #### Pressure sources
 
-Pressure sources [(Rock et al. 2017)](https://ia802804.us.archive.org/23/items/ashraehandbook2017hvacfundamentalssi/2017%2C%20ashrae%20fundamental%20handbook%20SI.pdf):
+Pressure sources ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf):
 - stack pressure: $P_s = P_0 - \rho \, g \, z$
 - wind pressure: $P_w = C_p \frac{1}{2} \rho_o \, v^2$
 
@@ -27,7 +27,7 @@ Flow sources inject a controlled volumetric airflow rate into the control volume
 
 ### Constitutive equation
 
-Each opening of a building can be modelled by a [constitutive equation](https://en.m.wikipedia.org/wiki/Constitutive_equation) or power law [(Rock et al. 2017)](https://ia802804.us.archive.org/23/items/ashraehandbook2017hvacfundamentalssi/2017%2C%20ashrae%20fundamental%20handbook%20SI.pdf):
+Each opening of a building can be modelled by a [constitutive equation](https://en.m.wikipedia.org/wiki/Constitutive_equation) or power law ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf):
 
 $$ \dot V_{i,j} = K_{i,j} \, \Delta P^n_{i,j} = K_{i,j} \, (P_i - P_j)^n$$
 
@@ -37,7 +37,7 @@ where:
 - $K_{i,j}$ flow coefficient, m³/(s·Paⁿ)
 
 The values of the pressure exponent $n$ and flow coefficient $K_{i,j}$ can be obtained experimentally by using the [blower door](https://en.wikipedia.org/wiki/Blower_door) test presented in section [Blower door building air leakage test
-](https://cghiaus.github.io/dm4bem_book/tutorials/f07_Blow_door.html).
+](https://cghiaus.github.io/dm4bem_book/tutorials/f07_Blow_door.html). Standard values of permeabilities are given by regulations (
 
 ### Mass conservation equation
 
@@ -91,7 +91,7 @@ where:
 
 The balance equations express the fact that air cannot accumulate at a pressure node in a steady-state airflow network.
 
-### Nonlinear constitutive law: volumetric flow and pressure difference
+### Nonlinear constitutive law for volumetric flow
 
 The airflow through an opening or leakage path is commonly described by
 a power-law relationship between the volumetric flow rate and the
@@ -115,6 +115,18 @@ flow regime. Typical values include ([Orme & Leksmono, 2002](https://www.aivc.or
 
 The $\operatorname{sign}$ function is essential because the pressure difference can
 change sign, causing the flow direction to reverse.
+
+The values for unit of surface area of the flow coefficient $K_{ij}$ for windows and doors (both external and internals) are given by EN 12207:2016 standard for 4 classes.
+
+> Table 1. Flow coefficient per unit of surface area for classes of windows and doors (adapted from EN 12207:2016).
+
+| Class | Flow coefficient, K / [m³/(h·Pa^(2/3)·m²)] |
+|-------|--------------------------------------|
+| 1     | 2.321                                |
+| 2     | 1.253                                |
+| 3     | 0.418                                |
+| 4     | 0.139                                |
+
 
 ### Relationship between mass flow and volumetric flow
 
@@ -181,7 +193,48 @@ where:
 -   $\rho_e$ is the outdoor air density, kg/m³;
 -   $v$ is the wind velocity, m/s.
 
-The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F).
+The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F). Wind pressure coeffients are given for the four facades of a building as a function of wind angle for different heights of the building and exposers, see Tables 2 and 3 [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf).
+
+![wind_angle](../figures/f00_wind_angle.png)
+> Figure 1. Wind angle for Tables 2 and 3.
+
+
+> Table 2. Wind pressure coefficeints for exposed low-rise buildings (up to 3 storeys), length to width ratio 1:1 (wind speed at building height) (Orme, M., & Leksmono, N. (2002))
+
+| Location | | Wind angle|  0° | 45° | 90° | 135° | 180° | 225° | 270° | 315° |
+| :------- | :--- | ---: | :---:|:---:|:---:| :---: | :---: | :---: | :---: | :---: |
+| Face 1   |      |      | 0.7 | 0.35 | -0.5 | -0.4 | -0.2 | -0.4 | -0.5 | 0.35 |
+| Face 2   |      |      | -0.2| -0.4 | -0.5 | 0.35 | 0.7 | 0.35 | -0.5 | -0.4 |
+| Face 3   || | -0.5 | 0.35 | 0.7 | 0.35 | -0.5 | -0.4 | -0.2 | -0.4 |
+| Face 4   || | -0.5 | -0.4 | -0.2 | -0.4 | -0.5 | 0.35 | 0.7 | 0.35 |
+| Roof (<10° pitch) | Front || -0.8 | -0.7 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.7 |
+|          | Rear || -0.4 | -0.5 | -0.6 | -0.7 | -0.8 | -0.7 | -0.6 | -0.5 |
+| Average | | | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 |
+| Roof (10-30° pitch) | Front || -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
+|         | Rear || -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
+| Average | | | -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
+| Roof (>30° pitch) | Front | | 0.3 | -0.4 | -0.6 | -0.4 | -0.5 | -0.4 | -0.6 | -0.4 |
+|         | Rear || -0.5 | -0.4 | -0.6 | -0.4 | 0.3 | -0.4 | -0.6 | -0.4 |
+| Average || | -0.1 | -0.4 | -0.6 | -0.4 | -0.1 | -0.4 | -0.6 | -0.4 |
+
+
+> Table 3. Wind pressure coefficeints for low-rise buildings (up to 3 storeys) surrounded by ostructions equal to theheight of the building, length to width ratio 1:1 (wind speed at building height) (Orme, M., & Leksmono, N. (2002))
+
+| Location | | Wind angle | 0° | 45° | 90° | 135° | 180° | 225° | 270° | 315° |
+| :--- | :--- | ---:|:---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Face 1 | | | 0.2 | 0.05 | -0.25 | -0.3 | -0.25 | -0.3 | -0.25 | 0.05 |
+| Face 2 | | | -0.25 | -0.3 | -0.25 | 0.05 | 0.2 | 0.05 | -0.25 | -0.3 |
+| Face 3 | | | -0.25 | 0.05 | 0.2 | 0.05 | -0.25 | -0.3 | -0.25 | -0.3 |
+| Face 4 | | | -0.25 | -0.3 | -0.25 | -0.3 | -0.25 | 0.05 | 0.2 | 0.05 |
+| Roof (<10° pitch) | Front | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
+| | Rear | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
+| Average | | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
+| Roof (10-30° pitch) | Front | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
+| | Rear | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
+| Average | | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
+| Roof (>30° pitch) | Front | | 0.25 | -0.3 | -0.5 | -0.3 | -0.4 | -0.3 | -0.5 | -0.3 |
+| | Rear | | -0.4 | -0.3 | -0.5 | -0.3 | 0.25 | -0.3 | -0.5 | -0.3 |
+| Average | | | -0.08 | -0.3 | -0.5 | -0.3 | -0.08 | -0.3 | -0.5 | -0.3 |
 
 **Static pressure**
 
@@ -339,3 +392,5 @@ The matrices $A$ and $G$, together with the vectors $b$ and $f$, provide the mat
 ## References
 
 1. [Orme, M., & Leksmono, N. (2002)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf). AIVC Guide 5: Ventilation modelling data guide. International Energy Agency, Air Infiltration Ventilation Center. AIC-GUI, 5.
+2. [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf) A guide to energy efficient ventilation. International Energy Agency, Air Infiltration Ventilation Center.
+3. [EN 12207 (2016)](https://www.en-standard.eu/bs-en-12207-2016-windows-and-doors-air-permeability-classification/?gad_source=1&gad_campaignid=23589929400&gbraid=0AAAAAD6CNv-l8ZcZ0QdjnoAG2Pj7ayjKt&gclid=CjwKCAiAt6_YBhA7EiwAeGntHG1aL_qprr9KTjJ7vmlX7lwmMyUjJG0-podr2MTWfbOzGSuBkVFtthoCCgwQAvD_BwE) Windows and doors -- Air permeability -- Classification. CEN
