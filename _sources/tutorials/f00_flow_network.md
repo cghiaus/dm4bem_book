@@ -134,6 +134,10 @@ Here is the explanation formatted in Markdown, with properly rendered mathematic
 
 #### Flow coefficient for large openings
 
+The flow through large openings may be driven by uniform pressure distribution of variable presseure distribution with the height.
+
+##### Uniform pressure distribution with height 
+
 For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent 
 $n$ is 0.5 (not the typical 0.65 for cracks), and the flow coefficient $K_{ij}$ is directly proportional to the opening area.
 
@@ -162,6 +166,11 @@ $$K_{i,j} \approx 0.84 \times A$$
 with units m³/(s·Pa⁰·⁵).
 
 For example, a window with an open area of $1 \mathrm{ m}^2$ would have a flow coefficient $K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5})$.
+
+##### Variable pressure distribution with height
+
+In this case, the opening may be spitted in more slices (see [Estimating the flow coefficient for large openings
+](https://cghiaus.github.io/dm4bem_book/tutorials/f00a_large_opening.html)).
 
 
 

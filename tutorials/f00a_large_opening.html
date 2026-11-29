@@ -1,0 +1,809 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Estimating the flow coefficient for large openings &#8212; dm4bem</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/f00a_large_opening';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="dm4bem - Home"/>
+    <script>document.write(`<img src="../_static/logo.svg" class="logo__image only-dark" alt="dm4bem - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Dynamic Models for Building Energy Management
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="00_Summary.html">Summary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="T00_theory.html">Theory in a nutshell</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="T01_Heat_transfer.html">Thermal networks for heat transfer in buildings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="T02_TC2DAE.html">From thermal networks to differential-algebraic equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="T03_DAE2SS.html">From differential-algebraic equations to state-space representation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01WeatherData.html">Weather data and solar radiation on a tilted surface</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="02_0ModelSimulation.html">Modeling and simulation</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_1Wall.html">Simple wall</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="02_2_0Toy.html">Toy model house</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="02_2_1Toy.html">Modeling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_2Toy.html">Steady-state and step response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_3Toy.html">Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_4Toy.html">Simulation: perfect controller</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="pdREADME.html">Assembling thermal circuits</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="pd01wall2TC.html">Disassembled thermal circuits from wall description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd02bldg2TCd.html">Disassembled thermal circuits from building description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd03assembleTCd.html">Assembled thermal circuits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd04tc2ss.html">Thermal circuit to state-space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd05simulation.html">Inputs and simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd06nonlin.html">Nonlinear controller</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="f00_flow_network.html">Airflow networks</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="f01_fixed_point.html">Airflow networks analysis: fixed-point method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f02_nl_lsq.html">Airflow networks analysis: nonlinear least-squares method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f03_Thermal_load.html">Sensible thermal load in steady-state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f04_flow_1zone.html">Ventilation of one zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f05_flow_2zone_linear.html">Ventilation of two zones: linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_flow_2zone_non_lin.html">Ventilation of two zones: non-linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f07_Blow_door.html">Blower door building air leakage test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="A00annexes.html">Annex: Steady-state problems</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="A01Coupled_rad_convection.html">Radiation coupled with convection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A02Degree_hours_intermittance.html">Degree-hour estimation of energy savings by intermittent heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A03Greenhouse_effect.html">Greenhouse effect</a></li>
+</ul>
+</li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cghiaus/dm4bem_book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cghiaus/dm4bem_book/issues/new?title=Issue%20on%20page%20%2Ftutorials/f00a_large_opening.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutorials/f00a_large_opening.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Estimating the flow coefficient for large openings</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-point-the-orifice-equation">Starting point: the orifice equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#large-vertical-openings-pressure-varies-with-height">Large vertical openings: pressure varies with height</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-of-the-airflow">Integration of the airflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-implementation-in-an-airflow-network">Practical implementation in an airflow network</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-values-should-be-used-for-c-d-and-n">What values should be used for <span class="math notranslate nohighlight">\(C_d\)</span> and <span class="math notranslate nohighlight">\(n\)</span>?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-example-an-open-door">Numerical example: an open door</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation-for-airflow-network-model">Recommendation for airflow-network model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="estimating-the-flow-coefficient-for-large-openings">
+<h1>Estimating the flow coefficient for large openings<a class="headerlink" href="#estimating-the-flow-coefficient-for-large-openings" title="Permalink to this heading">#</a></h1>
+<p>For <strong>large openings in ventilation airflow networks</strong>, such as open doors, large windows, corridors, and transfer openings, estimating the flow coefficient <span class="math notranslate nohighlight">\(K_{i,j}\)</span> requires a different approach from estimating it for small cracks or leakage paths (<a class="reference external" href="https://www.aivc.org/sites/default/files/airbase_5719.pdf">Allard, F., &amp; Utsumi, Y. (1992)</a>).</p>
+<p><img alt="wind_angle" src="../_images/f00_large_opening.jpeg" /></p>
+<blockquote>
+<div><p>Figure 1. Pressure distribution on a large opening</p>
+</div></blockquote>
+<p>The important distinction is that a large opening can support
+<strong>simultaneous airflow in opposite directions</strong>. This occurs
+particularly when indoor and outdoor air have different temperatures
+(stack effect).</p>
+<p>Consequently, a single power-law relationship,</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_{i,j} = K_{i,j}(P_i - P_j)^n,
+\]</div>
+<p>may not adequately describe the airflow through a large vertical
+opening.</p>
+<p>The recommended starting point is the orifice equation.</p>
+<section id="starting-point-the-orifice-equation">
+<h2>Starting point: the orifice equation<a class="headerlink" href="#starting-point-the-orifice-equation" title="Permalink to this heading">#</a></h2>
+<p>For an opening with a uniform pressure difference, the volumetric
+airflow rate is conventionally calculated as</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V = C_d A \sqrt{\frac{2|\Delta P|}{\rho}}
+\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C_d\)</span>: discharge coefficient (dimensionless);</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span>: opening area, m²;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span>: air density, kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Delta P\)</span>: pressure difference across the opening, Pa.</p></li>
+</ul>
+<p>Comparing this equation with the power-law relationship gives</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V = K |\Delta P|^{0.5}
+\]</div>
+<p>and therefore</p>
+<div class="math notranslate nohighlight">
+\[
+K = C_d A \sqrt{\frac{2}{\rho}}
+\]</div>
+<p>with units <span class="math notranslate nohighlight">\(\mathrm{m^3\,s^{-1}\,Pa^{-0.5}}\)</span>.</p>
+<p>For a conventional sharp-edged opening, a discharge coefficient around 0.60 … 0.65 is often used as an initial estimate. However, the actual value depends on the opening geometry and flow conditions.</p>
+<p><strong>This expression is appropriate when the pressure difference is
+approximately uniform over the opening.</strong></p>
+</section>
+<section id="large-vertical-openings-pressure-varies-with-height">
+<h2>Large vertical openings: pressure varies with height<a class="headerlink" href="#large-vertical-openings-pressure-varies-with-height" title="Permalink to this heading">#</a></h2>
+<p>Consider a vertical rectangular opening of width <span class="math notranslate nohighlight">\(W\)</span> and height <span class="math notranslate nohighlight">\(H\)</span>, connecting two zones at different temperatures.</p>
+<p>The static pressure difference varies with height:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta P(z) = P_i(z) - P_j(z).
+\]</div>
+<p>For approximately constant air densities,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{dP}{dz} = -\rho g.
+\]</div>
+<p>Consequently,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{d\Delta P}{dz} = g(\rho_j - \rho_i).
+\]</div>
+<p>There is generally a height <span class="math notranslate nohighlight">\(z_N\)</span>, called the <strong>neutral pressure plane</strong>, where</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta P(z_N) = 0.
+\]</div>
+<p>Above and below this plane, the pressure difference has opposite signs. Therefore, air flows in opposite directions through different parts of the opening.</p>
+<section id="integration-of-the-airflow">
+<h3>Integration of the airflow<a class="headerlink" href="#integration-of-the-airflow" title="Permalink to this heading">#</a></h3>
+<p>Consider a horizontal strip of the opening with height <span class="math notranslate nohighlight">\(dz\)</span>. Its area is</p>
+<div class="math notranslate nohighlight">
+\[
+dA = W \, dz.
+\]</div>
+<p>The differential airflow is</p>
+<div class="math notranslate nohighlight">
+\[
+d\dot V = C_d W \, dz \sqrt{\frac{2|\Delta P(z)|}{\rho}}.
+\]</div>
+<p>The total airflow in each direction is obtained by integration:</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_{i \rightarrow j} = C_d W \int_{\Delta P(z) &gt; 0} \sqrt{\frac{2\Delta P(z)}{\rho_i}} \, dz
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_{j \rightarrow i} = C_d W \int_{\Delta P(z) &lt; 0} \sqrt{\frac{2|\Delta P(z)|}{\rho_j}} \, dz.
+\]</div>
+<p>These equations provide the physical description of buoyancy-driven exchange through a large vertical opening.</p>
+</section>
+</section>
+<section id="practical-implementation-in-an-airflow-network">
+<h2>Practical implementation in an airflow network<a class="headerlink" href="#practical-implementation-in-an-airflow-network" title="Permalink to this heading">#</a></h2>
+<p>Divide the opening into horizontal strips. This is particularly suitable for a pressure-network model based on incidence matrices and nonlinear branch-flow equations.</p>
+<p>Divide the opening into <span class="math notranslate nohighlight">\(N\)</span> horizontal strips, each having height</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta z = \frac{H}{N}.
+\]</div>
+<p>The area of each strip is</p>
+<div class="math notranslate nohighlight">
+\[
+A_k = W \Delta z.
+\]</div>
+<p>For each strip, calculate the pressure difference at its midpoint:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta P_k = P_i(z_k) - P_j(z_k).
+\]</div>
+<p>The flow through each strip is</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_k = C_d W \Delta z \sqrt{\frac{2}{\rho_k}} \operatorname{sign}(\Delta P_k) |\Delta P_k|^{1/2}.
+\]</div>
+<p>Thus, each strip is a conventional airflow-network branch with</p>
+<div class="math notranslate nohighlight">
+\[
+K_k = C_d W \Delta z \sqrt{\frac{2}{\rho_k}}, \qquad n = 0.5.
+\]</div>
+<p>The total signed flow is</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_{i,j} = \sum_{k=1}^{N} \dot V_k.
+\]</div>
+<p>This approach has several advantages:</p>
+<ul class="simple">
+<li><p>it accounts for the variation of hydrostatic pressure with height;</p></li>
+<li><p>it naturally captures the neutral pressure plane;</p></li>
+<li><p>it allows simultaneous airflow in opposite directions,</p></li>
+<li><p>it can be incorporated into an existing nonlinear airflow-network
+solver.</p></li>
+</ul>
+<p>The method of representing large openings as multiple small openings is also described in the <a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf">CONTAM (2020)</a>  documentation.</p>
+</section>
+<section id="what-values-should-be-used-for-c-d-and-n">
+<h2>What values should be used for <span class="math notranslate nohighlight">\(C_d\)</span> and <span class="math notranslate nohighlight">\(n\)</span>?<a class="headerlink" href="#what-values-should-be-used-for-c-d-and-n" title="Permalink to this heading">#</a></h2>
+<p>For an initial engineering estimate:</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Parameter</p></th>
+<th class="head text-left"><p>Recommended value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Flow exponent (<span class="math notranslate nohighlight">\(n\)</span>)</p></td>
+<td class="text-left"><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Discharge coefficient (<span class="math notranslate nohighlight">\(C_d\)</span>)</p></td>
+<td class="text-left"><p>0.60–0.65</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Air density (<span class="math notranslate nohighlight">\(\rho\)</span>)</p></td>
+<td class="text-left"><p>Approximately 1.2 kg/m³</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Opening area (<span class="math notranslate nohighlight">\(A\)</span>)</p></td>
+<td class="text-left"><p>Actual free opening area</p></td>
+</tr>
+</tbody>
+</table>
+<p>For open doors in pressurised stairwells, ASHRAE mentions a lower discharge coefficient, around 0.35, because of flow disturbances and stationary vortices. The appropriate value depends on the geometry and flow conditions.</p>
+<p>The value <span class="math notranslate nohighlight">\(n=0.65\)</span>, often used for typical leakage paths, is not generally appropriate for a large opening governed by the orifice equation. A value of <span class="math notranslate nohighlight">\(n=0.5\)</span> follows directly from the square-root dependence of orifice flow on pressure difference.</p>
+</section>
+<section id="numerical-example-an-open-door">
+<h2>Numerical example: an open door<a class="headerlink" href="#numerical-example-an-open-door" title="Permalink to this heading">#</a></h2>
+<p>Consider a door with:</p>
+<ul class="simple">
+<li><p>width: <span class="math notranslate nohighlight">\(W=0.9\)</span> m</p></li>
+<li><p>height: <span class="math notranslate nohighlight">\(H=2.1\)</span> m</p></li>
+<li><p>discharge coefficient: <span class="math notranslate nohighlight">\(C_d=0.65\)</span></p></li>
+<li><p>air density: <span class="math notranslate nohighlight">\(\rho=1.2\)</span> kg/m³.</p></li>
+</ul>
+<p>The opening area is</p>
+<div class="math notranslate nohighlight">
+\[
+A = W H = 1.89 \, \mathrm{m^2}.
+\]</div>
+<p>Assuming a uniform pressure difference, the flow coefficient is</p>
+<div class="math notranslate nohighlight">
+\[
+K = 0.65 \times 1.89 \sqrt{\frac{2}{1.2}}.
+\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[
+K = 1.59\ \mathrm{m^3\,s^{-1}\,Pa^{-0.5}.
+}
+\]</div>
+<p>This coefficient can be used in</p>
+<div class="math notranslate nohighlight">
+\[
+\dot V_{i,j} = 1.59 \operatorname{sign}(\Delta P) |\Delta P|^{0.5}.
+\]</div>
+<p>However, this is a unidirectional-flow approximation. It does not represent the two-way exchange caused by buoyancy.</p>
+</section>
+<section id="recommendation-for-airflow-network-model">
+<h2>Recommendation for airflow-network model<a class="headerlink" href="#recommendation-for-airflow-network-model" title="Permalink to this heading">#</a></h2>
+<p>For a nonlinear airflow-network formulation, the following modelling choices are appropriate:</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Opening type</p></th>
+<th class="head text-left"><p>Model</p></th>
+<th class="head text-left"><p>Exponent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Small cracks</p></td>
+<td class="text-left"><p>Power law</p></td>
+<td class="text-left"><p>0.65</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Small ventilation openings</p></td>
+<td class="text-left"><p>Orifice equation</p></td>
+<td class="text-left"><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Large horizontal openings</p></td>
+<td class="text-left"><p>Orifice equation</p></td>
+<td class="text-left"><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Large vertical openings (doors, windows)</p></td>
+<td class="text-left"><p>Multiple horizontal strips</p></td>
+<td class="text-left"><p>0.5</p></td>
+</tr>
+</tbody>
+</table>
+<p>Large vertical openings can be implemented as multiple parallel branches, each with its own elevation and pressure difference.</p>
+<p>This is mathematically consistent with a network formulation based on</p>
+<div class="math notranslate nohighlight">
+\[
+A^T\dot m + f = 0,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(A\)</span> is the incidence matrix and <span class="math notranslate nohighlight">\(f\)</span> is the mass flow source vector.</p>
+<p>It also avoids introducing a special nonlinear equation for the entire opening into a fixed-point or non-linear least squares solver.</p>
+<p><strong>Important:</strong> mass flow uses the upstream density:</p>
+<div class="math notranslate nohighlight">
+\[
+\dot m_k = \rho_{\mathrm{up},k} \dot V_k.
+\]</div>
+<p>The upstream density can differ between strips because their flow directions can differ.</p>
+<p>The strip approach is particularly useful because it retains the same mathematical structure for cracks, windows and doors, while accounting for the specific physics of large openings.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf">CONTAM (2020)</a> User Manual — Multizone Airflow and Contaminant Transport Analysis, National Institute of Standards and Technology (NIST).</p></li>
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/airbase_5719.pdf">Allard, F., &amp; Utsumi, Y. (1992)</a> Airflow through large openings. Energy and buildings, 18(2), 133-145.</p></li>
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/airbase_3537.pdf">Walton, G. N. (1989)</a> Airflow network models for element-based building airflow modeling.</p></li>
+<li><p><a class="reference external" href="https://bigladdersoftware.com/epx/docs/8-3/engineering-reference/airflownetwork-model.html">Energyplus (2015)</a> AirflowNetwork Model. Engineering Reference.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./tutorials"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-point-the-orifice-equation">Starting point: the orifice equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#large-vertical-openings-pressure-varies-with-height">Large vertical openings: pressure varies with height</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-of-the-airflow">Integration of the airflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-implementation-in-an-airflow-network">Practical implementation in an airflow network</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-values-should-be-used-for-c-d-and-n">What values should be used for <span class="math notranslate nohighlight">\(C_d\)</span> and <span class="math notranslate nohighlight">\(n\)</span>?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-example-an-open-door">Numerical example: an open door</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation-for-airflow-network-model">Recommendation for airflow-network model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Christian Ghiaus
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

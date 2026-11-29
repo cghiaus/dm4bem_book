@@ -433,7 +433,11 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-pressure-distribution-with-height">Uniform pressure distribution with height</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-pressure-distribution-with-height">Variable pressure distribution with height</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
@@ -614,6 +618,9 @@ change sign, causing the flow direction to reverse.</p>
 </section>
 <section id="flow-coefficient-for-large-openings">
 <h4>Flow coefficient for large openings<a class="headerlink" href="#flow-coefficient-for-large-openings" title="Permalink to this heading">#</a></h4>
+<p>The flow through large openings may be driven by uniform pressure distribution of variable presseure distribution with the height.</p>
+<section id="uniform-pressure-distribution-with-height">
+<h5>Uniform pressure distribution with height<a class="headerlink" href="#uniform-pressure-distribution-with-height" title="Permalink to this heading">#</a></h5>
 <p>For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent
 <span class="math notranslate nohighlight">\(n\)</span> is 0.5 (not the typical 0.65 for cracks), and the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> is directly proportional to the opening area.</p>
 <p>The standard orifice equation for turbulent flow is:</p>
@@ -637,6 +644,12 @@ and</p>
 \[K_{i,j} \approx 0.84 \times A\]</div>
 <p>with units m³/(s·Pa⁰·⁵).</p>
 <p>For example, a window with an open area of <span class="math notranslate nohighlight">\(1 \mathrm{ m}^2\)</span> would have a flow coefficient <span class="math notranslate nohighlight">\(K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5})\)</span>.</p>
+</section>
+<section id="variable-pressure-distribution-with-height">
+<h5>Variable pressure distribution with height<a class="headerlink" href="#variable-pressure-distribution-with-height" title="Permalink to this heading">#</a></h5>
+<p>In this case, the opening may be spitted in more slices (see <a class="reference external" href="https://cghiaus.github.io/dm4bem_book/tutorials/f00a_large_opening.html">Estimating the flow coefficient for large openings
+</a>).</p>
+</section>
 </section>
 </section>
 <section id="relationship-between-mass-flow-and-volumetric-flow">
@@ -1301,7 +1314,11 @@ direction reverses and a different upstream density applies.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-conservation-at-pressure-nodes">Mass conservation at pressure nodes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nonlinear-constitutive-law-for-volumetric-flow">Nonlinear constitutive law for volumetric flow</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-closed-windows-and-doors">Flow coefficient for closed windows and doors</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flow-coefficient-for-large-openings">Flow coefficient for large openings</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-pressure-distribution-with-height">Uniform pressure distribution with height</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-pressure-distribution-with-height">Variable pressure distribution with height</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-mass-flow-and-volumetric-flow">Relationship between mass flow and volumetric flow</a></li>
