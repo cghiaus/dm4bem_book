@@ -1,4 +1,4 @@
-# Estimating the flow coefficient for large openings
+# Airflow through large openings
 
 For **large openings in ventilation airflow networks**, such as open doors, large windows, corridors, and transfer openings, estimating the flow coefficient $K_{i,j}$ requires a different approach from estimating it for small cracks or leakage paths ([Allard, F., & Utsumi, Y. (1992)](https://www.aivc.org/sites/default/files/airbase_5719.pdf)).
 
