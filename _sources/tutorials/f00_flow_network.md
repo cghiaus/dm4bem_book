@@ -144,7 +144,7 @@ $$\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}$$
 For a large opening, in the constitutive law $n = 0.5$
 and 
 
-$$K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}$$
+$$K_{ij} = C_d \, A \sqrt{\frac{2}{\rho}}$$
 
 where:
 - $C_d$: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window), a common value is 0.65.
