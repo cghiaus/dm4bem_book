@@ -101,9 +101,9 @@ $$\dot{V}_{ij} = K_{ij} \operatorname{sign} (\Delta p_{ij}) |\Delta p_{ij}|^{n_{
 
 where:
 
--   $\dot{V}_{ij}$ is the volumetric flow rate, $m^3/h$;
--   $K_{ij}$ is the flow coefficient, $m^3 /(h·Pa^{n_{ij}})$;
--   $\Delta p_{ij}$ is the pressure difference across the branch, $Pa$;
+-   $\dot{V}_{ij}$ is the volumetric flow rate, $\mathrm{m^3/h}$;
+-   $K_{ij}$ is the flow coefficient, $\mathrm{m^3 /(h·Pa^{n_{ij}})}$;
+-   $\Delta p_{ij}$ is the pressure difference across the branch, $\mathrm{Pa}$;
 -   $n_{ij}$ is the flow exponent, with $0 < n_{ij} \leq 1$;
 -   $\operatorname{sign} (\Delta p_{ij})$ indicates the direction of the flow.
 
@@ -116,16 +116,52 @@ flow regime. Typical values include ([Orme & Leksmono, 2002](https://www.aivc.or
 The $\operatorname{sign}$ function is essential because the pressure difference can
 change sign, causing the flow direction to reverse.
 
+#### Flow coefficient for closed windows and doors
+
 The values for unit of surface area of the flow coefficient $K_{ij}$ for windows and doors (both external and internals) are given by EN 12207:2016 standard for 4 classes.
 
 > Table 1. Flow coefficient per unit of surface area for classes of windows and doors (adapted from EN 12207:2016).
 
-| Class | Flow coefficient, K / [m³/(h·Pa^(2/3)·m²)] |
+| Class | Flow coefficient, K / [m³/(h·Pa⁰·⁶⁶·m²)] |
 |-------|--------------------------------------|
 | 1     | 2.321                                |
 | 2     | 1.253                                |
 | 3     | 0.418                                |
 | 4     | 0.139                                |
+
+
+Here is the explanation formatted in Markdown, with properly rendered mathematical equations:
+
+#### Flow coefficient forfor large openings
+
+For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent 
+$n$ is 0.5 (not the typical 0.65 for cracks), and the flow coefficient $K_{ij}$ is directly proportional to the opening area.
+
+The standard orifice equation for turbulent flow is:
+
+$$\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}$$
+
+For a large opening, in the constitutive law $n = 0.5$
+and 
+$$K_{i,j} = C_d \, A \sqrt{\frac{2}{\rho}}$$
+
+where:
+- $C_d$: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window), a common value is 0.65.
+- $A$: effective open area of the window/door, m².
+- $\rho$: air density.
+
+Using standard air density $\rho = 1.2 \, \mathrm{kg/m}^3$ and $C_d = 0.65$, the formula simplifies to:
+
+$$ K_{i,j} \approx 0.65 \times A \times \sqrt{\frac{2}{1.2}} \approx 0.84 \, A $$
+
+For a large opening, an estimate is
+
+$$K_{i,j} \approx 0.84 \times A$$
+
+with units m³/(s·Pa⁰·⁵).
+
+For example, a window with an open area of $1 \mathrm{ m}^2$ would have a flow coefficient $K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5})$.
+
 
 
 ### Relationship between mass flow and volumetric flow
@@ -193,7 +229,7 @@ where:
 -   $\rho_e$ is the outdoor air density, kg/m³;
 -   $v$ is the wind velocity, m/s.
 
-The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F). Wind pressure coeffients are given for the four facades of a building as a function of wind angle for different heights of the building and exposers, see Tables 2 and 3 [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf).
+The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf) give wind pressure coeffients for the four facades of a building as a function of wind angle for different heights of the building and exposers
 
 ![wind_angle](../figures/f00_wind_angle.png)
 > Figure 1. Wind angle for Tables 2 and 3.
@@ -394,3 +430,4 @@ The matrices $A$ and $G$, together with the vectors $b$ and $f$, provide the mat
 1. [Orme, M., & Leksmono, N. (2002)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf). AIVC Guide 5: Ventilation modelling data guide. International Energy Agency, Air Infiltration Ventilation Center. AIC-GUI, 5.
 2. [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf) A guide to energy efficient ventilation. International Energy Agency, Air Infiltration Ventilation Center.
 3. [EN 12207 (2016)](https://www.en-standard.eu/bs-en-12207-2016-windows-and-doors-air-permeability-classification/?gad_source=1&gad_campaignid=23589929400&gbraid=0AAAAAD6CNv-l8ZcZ0QdjnoAG2Pj7ayjKt&gclid=CjwKCAiAt6_YBhA7EiwAeGntHG1aL_qprr9KTjJ7vmlX7lwmMyUjJG0-podr2MTWfbOzGSuBkVFtthoCCgwQAvD_BwE) Windows and doors -- Air permeability -- Classification. CEN
+4. [EN 1991-1-4 (2005)](https://www.en-standard.eu/bs-en-1991-1-4-2005-a1-2010-eurocode-1-actions-on-structures-general-actions/?gad_source=1&gad_campaignid=23589929400&gbraid=0AAAAAD6CNv-l8ZcZ0QdjnoAG2Pj7ayjKt&gclid=CjwKCAiAt6_YBhA7EiwAeGntHM5JEqp2mnW95mDxh_0dvBqmsnNWjbU86DM-D5VPTwa0ae3gGT4TcRoCin8QAvD_BwE) Eurocode 1. Actions on structures General actions. CEN
