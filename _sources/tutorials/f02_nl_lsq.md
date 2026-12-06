@@ -226,13 +226,13 @@ The code therefore checks the actual, unscaled mass-balance residuals before acc
 
 Once the pressure vector $p$ has passed the mass-conservation check, the final pressure difference across each branch is calculated as
 
-$$d = -A p + b$$
+$$\Delta p = -A p + b$$
 
 The volumetric flow rate in each branch is then calculated using the power-law relationship:
 
 $$\dot{V} = K \circ
-\operatorname{sign}(d) \circ
-|d|^n $$
+\operatorname{sign}(\Delta p) \circ
+|\Delta p|^n $$
 
 where $\circ$ denotes [element-wise multiplication](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)) and the exponentiation is also performed element-wise.
 
@@ -240,8 +240,8 @@ The upstream density for each branch is selected according to the direction of f
 
 $$\rho_{up} =
 \begin{cases}
-\rho_{forward}, & \text{if } d_i \geq 0,\\
-\rho_{backward}, & \text{if } d_i < 0.
+\rho_{forward}, & \text{if } \Delta p_i \geq 0,\\
+\rho_{backward}, & \text{if } \Delta p_i < 0.
 \end{cases}$$
 
 Here, the selection is performed independently for each branch $i$.

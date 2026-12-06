@@ -209,6 +209,7 @@
 </ul>
 </li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="f00_flow_network.html">Airflow networks</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="f00a_large_opening.html">Airflow through large openings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="f01_fixed_point.html">Airflow networks analysis: fixed-point method</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Airflow networks analysis: nonlinear least-squares method</a></li>
 <li class="toctree-l2"><a class="reference internal" href="f03_Thermal_load.html">Sensible thermal load in steady-state</a></li>
@@ -622,19 +623,19 @@ document.write(`
 <h2>Calculation of the final flow rates<a class="headerlink" href="#calculation-of-the-final-flow-rates" title="Permalink to this heading">#</a></h2>
 <p>Once the pressure vector <span class="math notranslate nohighlight">\(p\)</span> has passed the mass-conservation check, the final pressure difference across each branch is calculated as</p>
 <div class="math notranslate nohighlight">
-\[d = -A p + b\]</div>
+\[\Delta p = -A p + b\]</div>
 <p>The volumetric flow rate in each branch is then calculated using the power-law relationship:</p>
 <div class="math notranslate nohighlight">
 \[\dot{V} = K \circ
-\operatorname{sign}(d) \circ
-|d|^n \]</div>
+\operatorname{sign}(\Delta p) \circ
+|\Delta p|^n \]</div>
 <p>where <span class="math notranslate nohighlight">\(\circ\)</span> denotes <a class="reference external" href="https://en.wikipedia.org/wiki/Hadamard_product_(matrices)">element-wise multiplication</a> and the exponentiation is also performed element-wise.</p>
 <p>The upstream density for each branch is selected according to the direction of flow:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\rho_{up} =
 \begin{cases}
-\rho_{forward}, &amp; \text{if } d_i \geq 0,\\
-\rho_{backward}, &amp; \text{if } d_i &lt; 0.
+\rho_{forward}, &amp; \text{if } \Delta p_i \geq 0,\\
+\rho_{backward}, &amp; \text{if } \Delta p_i &lt; 0.
 \end{cases}\end{split}\]</div>
 <p>Here, the selection is performed independently for each branch <span class="math notranslate nohighlight">\(i\)</span>.</p>
 <p>Finally, the branch mass flow rates are calculated from the volumetric flow rates:</p>
