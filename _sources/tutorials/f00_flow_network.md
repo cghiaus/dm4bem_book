@@ -22,6 +22,8 @@ where:
 - $\rho_o$ outside air density, kg/m³
 - $v$ wind speed, m/s
 
+__Note__: Whenever possible, the notation for sourses is in upper-case letters (e.g. $P_s$, $P_w$), and in lower-case letters for the unknowns (e.g.  $p_i$). Exceptions are the mass flow rate $\dot{m}$ and volumetric flow rate $\dot{V}$ that are always used with these notations.
+
 #### Flow sources
 Flow sources inject a controlled volumetric airflow rate into the control volume, as is the case in [balanced mechanical ventilation systems](https://en.m.wikipedia.org/wiki/Ventilation_(architecture)).
 
@@ -29,15 +31,17 @@ Flow sources inject a controlled volumetric airflow rate into the control volume
 
 Each opening of a building can be modelled by a [constitutive equation](https://en.m.wikipedia.org/wiki/Constitutive_equation) or power law ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf):
 
-$$ \dot V_{i,j} = K_{i,j} \, \Delta P^n_{i,j} = K_{i,j} \, (P_i - P_j)^n$$
+$$ \dot V_{i,j} = K_{i,j} \, \Delta p^n_{i,j} = K_{i,j} \, (p_i - p_j)^n$$
 
 where:
-- $\dot V_{i,j}$ volumetric airflow through opening from control volume $i$ to control volume $j$, m³/s
-- $n$ pressure exponent, dimensionless; typical value about 0.65
-- $K_{i,j}$ flow coefficient, m³/(s·Paⁿ)
+- $p_i$ is the pressure upstream the opening, Pa;
+- $p_j$ is the pressure downstream the opening, Pa;
+- $\dot V_{i,j}$ volumetric airflow through opening from control volume $i$ to control volume $j$, m³/s;
+- $n$ pressure exponent, dimensionless; typical value about 0.65.
+- $K_{i,j}$ flow coefficient, m³/(s·Paⁿ).
 
 The values of the pressure exponent $n$ and flow coefficient $K_{i,j}$ can be obtained experimentally by using the [blower door](https://en.wikipedia.org/wiki/Blower_door) test presented in section [Blower door building air leakage test
-](https://cghiaus.github.io/dm4bem_book/tutorials/f07_Blow_door.html). Standard values of permeabilities are given by regulations (
+](https://cghiaus.github.io/dm4bem_book/tutorials/f08_Blow_door.html). Standard values of permeabilities are given by regulations (e.g., [Orme & Leksmono, 2002, pages 58-60](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf)).
 
 ### Mass conservation equation
 
@@ -143,7 +147,7 @@ $n$ is 0.5 (not the typical 0.65 for cracks), and the flow coefficient $K_{ij}$ 
 
 The standard orifice equation for turbulent flow is:
 
-$$\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta P^{0.5}$$
+$$\dot V = C_d \, A \sqrt{\frac{2}{\rho}} \, \Delta p^{0.5}$$
 
 For a large opening, in the constitutive law $n = 0.5$
 and 
@@ -151,7 +155,7 @@ and
 $$K_{ij} = C_d \, A \sqrt{\frac{2}{\rho}}$$
 
 where:
-- $C_d$: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window), a common value is 0.65.
+- $C_d$: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window); a common value is 0.65.
 - $A$: effective open area of the window/door, m².
 - $\rho$: air density.
 
