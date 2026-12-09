@@ -1847,7 +1847,7 @@ def flow_network_fixed_point(
 
 def flow_network_least_squares(
         A, b, f, K, n, rho, rho_ref, p0,
-        tol_m=1e-9,
+        tol_m=1e-7,
         max_nfev=1e4
         ):
     """
