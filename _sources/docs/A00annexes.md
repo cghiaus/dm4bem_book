@@ -1,1 +1,0 @@
-# Solved problems
