@@ -424,7 +424,11 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-errors-in-mass-balance">Comparaison of errors in mass balance</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-mass-balance">Precision (mass balance)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
             </nav>
@@ -780,6 +784,8 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </section>
 <section id="zero-pressures">
 <h2>Zero pressures<a class="headerlink" href="#zero-pressures" title="Permalink to this heading">#</a></h2>
+<section id="precision-mass-balance">
+<h3>Precision (mass balance)<a class="headerlink" href="#precision-mass-balance" title="Permalink to this heading">#</a></h3>
 <p>If all pressures are zeros, the mass flow rate needs to be zero. Let’s test the functions <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> or <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> from <a class="reference download internal" download="" href="../_downloads/e4cbb7ae60f13bdac333462cf05e9574/dm4bem.py"><span class="xref download myst">dm4bem.py</span></a> module in this extreme condition.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -816,7 +822,7 @@ Error in mass balance: [-1.22872631e-08 -9.76705945e-09 -1.09777060e-08 -1.20567
     <span class="n">d_floor</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
     <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
     <span class="n">p_scale</span><span class="o">=</span><span class="mf">0.5</span>
-        <span class="p">)</span>
+    <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
@@ -832,12 +838,47 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 </div>
-<p>Note that the precission of <code class="docutils literal notranslate"><span class="pre">flow_network_fixed_point()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code> in kg/s) is better than that of <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-7</span></code> in kg/s). The solver <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> fails for <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code>.</p>
+<p>Note that the precission of <code class="docutils literal notranslate"><span class="pre">flow_network_fixed_point()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code> in kg/s) is better than that of <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-7</span></code> in kg/s). The solver <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> fails for <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code>.</p>
 <p>If in the constitutive equation,</p>
 <div class="math notranslate nohighlight">
 \[ \dot V_{i,j} = K_{i,j} \, \Delta p^n_{i,j} = K_{i,j} \, (p_i - p_j)^n\]</div>
-<p>the flow exponent <span class="math notranslate nohighlight">\(n\)</span> is less than 1, then, when the pressure difference approaches zero, the derivative of the flow rate with respect to pressure difference tends toward infinity, causing numerical instability in methods that use the Jacobian matrix <a class="reference external" href="https://simulationresearch.lbl.gov/modelica/releases/v1.3_build1/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf#1#2#1">(Wetter, 2006)</a>. The standard remedy is to introduce a laminar (linear) relationship in the small pressure difference region so that the derivatives become constants <a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6476.pdf#18#20#18">Dols, Walton &amp; Denton, 2000)</a>. COMIS version 1.3 employed interpolation of stack pressure in the small pressure difference region to “prevent convergence problems” <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000)</a>.</p>
+<p>the flow exponent <span class="math notranslate nohighlight">\(n\)</span> is less than 1, then, when the pressure difference approaches zero, the derivative of the flow rate with respect to pressure difference tends toward infinity, causing numerical instability in methods that use the Jacobian matrix <a class="reference external" href="https://simulationresearch.lbl.gov/modelica/releases/v1.3_build1/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf#1#2#1">(Wetter, 2006)</a>. The standard remedy is to introduce a laminar (linear) relationship in the small pressure difference region so that the derivatives become constants (<a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6476.pdf#18#20#18">Dols, Walton &amp; Denton, 2000)</a>. COMIS version 1.3 employed interpolation of stack pressure in the small pressure difference region to “prevent convergence problems” <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000)</a>.</p>
 <p>This issue is dealt with in <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> by discretisation. In <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> is dealt with by acobian approximation <code class="docutils literal notranslate"><span class="pre">jac='2-point'</span></code> used in <code class="docutils literal notranslate"><span class="pre">dm4bem.scipy.optimize.least_squares()</span></code> which instructs SciPy to estimate this matrix numerically, using finite differences.</p>
+</section>
+<section id="running-time">
+<h3>Running time<a class="headerlink" href="#running-time" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">timeit</span>
+
+<span class="c1"># Time fixed_point</span>
+<span class="n">t_fp</span> <span class="o">=</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_fixed_point</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">omega</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">tol_p</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+        <span class="n">d_floor</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">p_scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
+
+<span class="c1"># Time least_squares</span>
+<span class="n">t_ls</span> <span class="o">=</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_least_squares</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">,</span> <span class="n">max_nfev</span><span class="o">=</span><span class="mf">1e4</span><span class="p">),</span>
+    <span class="n">number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fixed point   : </span><span class="si">{</span><span class="n">t_fp</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Least_squares : </span><span class="si">{</span><span class="n">t_ls</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fixed point is </span><span class="si">{</span><span class="n">t_ls</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_fp</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> times faster than least squares.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 5.283e-03 s
+Least_squares : 4.539e-02 s
+Fixed point is 8.6 times faster than least squares.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
@@ -923,7 +964,11 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-errors-in-mass-balance">Comparaison of errors in mass balance</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-mass-balance">Precision (mass balance)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>
