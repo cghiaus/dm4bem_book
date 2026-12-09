@@ -787,7 +787,10 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 
 <span class="c1"># Analyse the airflow network </span>
 <span class="n">p</span><span class="p">,</span> <span class="n">m_dot</span><span class="p">,</span> <span class="n">V_dot</span> <span class="o">=</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_least_squares</span><span class="p">(</span>
-    <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span>
+        <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">,</span>
+        <span class="n">max_nfev</span><span class="o">=</span><span class="mf">1e4</span>
+        <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
@@ -806,7 +809,14 @@ Error in mass balance: [-1.22872631e-08 -9.76705945e-09 -1.09777060e-08 -1.20567
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span><span class="p">,</span> <span class="n">m_dot</span><span class="p">,</span> <span class="n">V_dot</span> <span class="o">=</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_fixed_point</span><span class="p">(</span>
-    <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+    <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span>
+    <span class="n">omega</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">tol_p</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">d_floor</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+    <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">p_scale</span><span class="o">=</span><span class="mf">0.5</span>
+        <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
@@ -822,7 +832,7 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 </div>
-<p>Note that the precission of <code class="docutils literal notranslate"><span class="pre">flow_network_fixed_point()</span></code>is better than that of <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code>.</p>
+<p>Note that the precission of <code class="docutils literal notranslate"><span class="pre">flow_network_fixed_point()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code> in kg/s) is better than that of <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-7</span></code> in kg/s). The solver <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> fails for <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code>.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
