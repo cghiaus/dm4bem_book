@@ -1,6 +1,6 @@
 # Airflow through large openings
 
-For **large openings in ventilation airflow networks**, such as open doors, large windows, corridors, and transfer openings, estimating the flow coefficient $K_{i,j}$ requires a different approach from estimating it for small cracks or leakage paths ([Allard, F., & Utsumi, Y. (1992)](https://www.aivc.org/sites/default/files/airbase_5719.pdf)).
+For **large openings in ventilation airflow networks**, such as open doors, large windows, corridors, and transfer openings, estimating the flow coefficient $K_{i,j}$ requires a different approach from estimating it for small cracks or leakage paths ([Allard & Utsumi, 1992](https://www.aivc.org/sites/default/files/airbase_5719.pdf)).
 
 ![wind_angle](../figures/f00_large_opening.jpeg)
 > Figure 1. Pressure distribution on a large opening
@@ -32,10 +32,10 @@ $$
 
 where:
 
-- $C_d$: discharge coefficient (dimensionless);
-- $A$: opening area, m²;
-- $\rho$: air density, kg/m³;
-- $\Delta P$: pressure difference across the opening, Pa.
+- $C_d$ is the discharge coefficient (dimensionless);
+- $A$ - opening area, m²;
+- $\rho$ - air density, kg/m³;
+- $\Delta P$ - pressure difference across the opening, Pa.
 
 Comparing this equation with the power-law relationship gives
 
@@ -170,10 +170,10 @@ For an initial engineering estimate:
 
 | Parameter | Recommended value |
 | :--- | :--- |
-| Flow exponent ($n$) | 0.5 |
-| Discharge coefficient ($C_d$) | 0.60–0.65 |
-| Air density ($\rho$) | Approximately 1.2 kg/m³ |
-| Opening area ($A$) | Actual free opening area |
+| Flow exponent, $n$ | 0.5 |
+| Discharge coefficient, $C_d$ | 0.60–0.65 |
+| Air density, $\rho$ | Approximately 1.2 kg/m³ |
+| Opening area, $A$ | Actual free opening area |
 
 For open doors in pressurised stairwells, ASHRAE mentions a lower discharge coefficient, around 0.35, because of flow disturbances and stationary vortices. The appropriate value depends on the geometry and flow conditions.
 
