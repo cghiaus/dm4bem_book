@@ -805,7 +805,7 @@ def wall2TC(wall_types, walls_def, prefix="w"):
 
         # slice_str = walls_def.loc[walls_def['ID'] == k, 'y'].values[0]
         slice_str = wall_def['y'].iloc[0]
-        if type(slice_str) == str:
+        if isinstance(slice_str, str):
             parsed_slice = ast.literal_eval(slice_str)
             y[parsed_slice] = 1
         return y
@@ -2006,3 +2006,74 @@ def flow_network_least_squares(
     m_dot = rho_up * V_dot
 
     return p, m_dot, V_dot
+
+
+def static_pressure(A, z_b, z_n, rho, rho_o, g=9.81, P_o=0):
+    """
+    Calculate static pressures at the upstream and downstream
+    ends of branches in an oriented graph. The pressure sources are
+    oriented with the "+" sign towards the conductance. Concesquantly,
+    the upstream sources are positives and the downstream sources are
+    negatives.
+
+    Parameters
+    ----------
+    A : ndarray, shape (B, N)
+        Incidence matrix:
+            '-1' - upstream node
+            ' 1' - downstream node
+            ' 0' - no connection
+
+        A branch with only one non-zero entry is connected to the
+        reference node at its other end. Otherwise, the branch has one '1' and
+        one '-1', the other elements being '0'.
+
+    z_b : ndarray, shape (B,)
+        Heights of branch conductance, m.
+
+    z_n : ndarray, shape (N,)
+        Heights of pressure node, m.
+
+    rho : ndarray, shape (N,)
+        Air densities at pressure node, kg/m³.
+
+    rho_o : float
+        Density at the reference pressure node, kg/m³.
+
+    P_o : float, default 0
+        Static pressure at reference level z = 0, Pa.
+
+    g : float, default 9.81
+        Gravitational acceleration, m/s².
+
+    Returns
+    -------
+    Psu : ndarray, shape (B,)
+        static pressure upstream the conductance, Pa.
+
+    Psd : ndarray, shape (B,)
+        static pressure downstream the conductance, Pa.
+    """
+
+    # Number of branches and nodes
+    B, N = A.shape
+
+    upstream = A == -1
+    downstream = A == 1
+
+    # heights (reference node height is 0 m)
+    z_up = upstream @ z_n           # upstream
+    z_down = downstream @ z_n       # downstream
+
+    # density (reference node density is 0)
+    rho_up = upstream @ rho
+    rho_down = downstream @ rho
+
+    # density (density reference node: rho_o (<-- 0))
+    rho_up = np.where(rho_up == 0, rho_o, rho_up)
+    rho_down = np.where(rho_down == 0, rho_o, rho_down)
+
+    Psu = P_o - rho_up * g * (z_b - z_up)
+    Psd = P_o - rho_down * g * (z_b - z_down)
+
+    return Psu, Psd

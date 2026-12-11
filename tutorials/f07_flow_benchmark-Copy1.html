@@ -1,0 +1,1021 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Benchmark &#8212; dm4bem</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/f07_flow_benchmark-Copy1';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="dm4bem - Home"/>
+    <script>document.write(`<img src="../_static/logo.svg" class="logo__image only-dark" alt="dm4bem - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Dynamic Models for Building Energy Management
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="00_Summary.html">Summary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="T00_theory.html">Theory in a nutshell</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="T01_Heat_transfer.html">Thermal networks for heat transfer in buildings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="T02_TC2DAE.html">From thermal networks to differential-algebraic equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="T03_DAE2SS.html">From differential-algebraic equations to state-space representation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01WeatherData.html">Weather data and solar radiation on a tilted surface</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="02_0ModelSimulation.html">Modeling and simulation</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-2"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_1Wall.html">Simple wall</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="02_2_0Toy.html">Toy model house</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-3"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="02_2_1Toy.html">Modeling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_2Toy.html">Steady-state and step response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_3Toy.html">Inputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02_2_4Toy.html">Simulation: perfect controller</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="pdREADME.html">Assembling thermal circuits</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-4"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="pd01wall2TC.html">Disassembled thermal circuits from wall description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd02bldg2TCd.html">Disassembled thermal circuits from building description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd03assembleTCd.html">Assembled thermal circuits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd04tc2ss.html">Thermal circuit to state-space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd05simulation.html">Inputs and simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pd06nonlin.html">Nonlinear controller</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="f00_flow_network.html">Airflow networks</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-5"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="f00a_large_opening.html">Airflow through large openings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f01_fixed_point.html">Airflow networks analysis: fixed-point method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f02_nl_lsq.html">Airflow networks analysis: nonlinear least-squares method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f03_Thermal_load.html">Sensible thermal load in steady-state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f04_flow_1zone.html">Ventilation of one zone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f05_flow_2zone_linear.html">Ventilation of two zones: linear model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f06_flow_2zone_non_lin.html">Ventilation of two zones: non-linear models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f07_flow_benchmark.html">Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="f08_Blow_door.html">Blower door building air leakage test</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="A00annexes.html">Annex: Steady-state problems</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-6"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="A01Coupled_rad_convection.html">Radiation coupled with convection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A02Degree_hours_intermittance.html">Degree-hour estimation of energy savings by intermittent heating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A03Greenhouse_effect.html">Greenhouse effect</a></li>
+</ul>
+</li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cghiaus/dm4bem_book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cghiaus/dm4bem_book/issues/new?title=Issue%20on%20page%20%2Ftutorials/f07_flow_benchmark-Copy1.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutorials/f07_flow_benchmark-Copy1.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Benchmark</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-errors-in-mass-balance">Comparaison of errors in mass balance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-mass-balance">Precision (mass balance)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="benchmark">
+<h1>Benchmark<a class="headerlink" href="#benchmark" title="Permalink to this heading">#</a></h1>
+<p><a class="reference external" href="https://mybinder.org/v2/gh/cghiaus/dm4bem_book/HEAD?labpath=%2Ftutorials%2Ff07_flow_benchmark.ipynb"><img alt="Binder" src="https://mybinder.org/badge_logo.svg" /></a></p>
+<p>An example of the input data and the results of airflow rates is given in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), pages 31-32</a>, for a three-storey building with a stairway (Figures 1 and 2). The leakage paths are modeled with power laws with mass flow coefficients <span class="math notranslate nohighlight">\(C\)</span> and flow exponents <span class="math notranslate nohighlight">\(n\)</span>. Wind pressure coefficients, <span class="math notranslate nohighlight">\(C_p\)</span>, are given for external openings. Atmospheric pressure is at sea level, 101325 Pa, outdoor air temperature is 10 °C and the undisturbed wind speed is 2 m·s⁻¹. Both indoor and outdoor humidity ratios are zero (dry air) in order to obtain identical air densities in all models. Results found with COMIS (<a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000</a>, <a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00043-7">Feustel, 1999</a>), CONTAM (<a class="reference external" href="https://doi.org/10.6028/NIST.TN.1887r1">Dols &amp; Polidoro 2020</a>) and BREEZE (BRE, 1994) are reported (Figure 2).</p>
+<p>Hereafter, the airflow air network is presented and analysed. The obtained results are compared with those presented in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 15, page 32</a>.</p>
+<p><img alt="data" src="../_images/f07_AIVC_data.svg" /></p>
+<blockquote>
+<div><p>Figure 1. Model data given in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 15, page 32</a>.</p>
+</div></blockquote>
+<p><img alt="airflow_network" src="../_images/f07_AIVC_results.svg" /></p>
+<blockquote>
+<div><p>Figure 2. Comparaison with results presented in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 16, page 33</a>.</p>
+</div></blockquote>
+<p><img alt="airflow_network" src="../_images/f07_AIVC_network.svg" /></p>
+<blockquote>
+<div><p>Figure 3. Aiflow network.</p>
+</div></blockquote>
+<section id="density-of-moist-air">
+<h2>Density of moist air<a class="headerlink" href="#density-of-moist-air" title="Permalink to this heading">#</a></h2>
+<p>The density of air depends on temperature and humidity:</p>
+<div class="math notranslate nohighlight">
+\[\rho = \frac{m_{ha}}{V} = \frac{M_{da}}{R} \frac{p_{da}}{T}+\frac{M_v}{R}\frac{p_v}{T}\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span> is air density, kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(m_{ha}\)</span> - mass of humid air, kg;</p></li>
+<li><p><span class="math notranslate nohighlight">\(V\)</span> - volume of air, m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(M_{da} = 28.966\)</span> kg/kmol, molar  of dry air;</p></li>
+<li><p><span class="math notranslate nohighlight">\(M_v = 18.015_286\)</span> kg/kmol, molar mass of vapor;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_{da}\)</span> - partial pressure of dry air, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_v\)</span> - partial pressure of vapor, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(R = 8314.46261815324\)</span> J/(kmol·K), ideal gaz constant;</p></li>
+<li><p><span class="math notranslate nohighlight">\(T\)</span> - air temperature, K.</p></li>
+</ul>
+<p>The partial pressure of the dry air, <span class="math notranslate nohighlight">\(p_{da}\)</span>, is:</p>
+<div class="math notranslate nohighlight">
+\[ p_{da} = p - p_v = p - \phi p_{vs}\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(p\)</span> is the total pressure, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_{v}\)</span> - <a class="reference external" href="https://en.wikipedia.org/wiki/Vapour_pressure_of_water">vapour pressure of water</a>, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_{vs}\)</span> - <a class="reference external" href="https://en.wikipedia.org/wiki/Vapour_pressure_of_water">saturation vapour pressure</a>, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\phi\)</span> - <a class="reference external" href="https://en.wikipedia.org/wiki/Humidity">relative humidity</a> of the air-water mixture, dimensionless.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="kn">import</span> <span class="nn">dm4bem</span>
+
+<span class="c1"># Constants</span>
+<span class="n">Mv</span> <span class="o">=</span> <span class="mf">18.015_286</span>             <span class="c1"># kg/kmol, vapor molar mass</span>
+<span class="n">Mda</span> <span class="o">=</span> <span class="mf">28.966</span>                <span class="c1"># kg/kmol, air molar mass</span>
+<span class="n">R</span> <span class="o">=</span> <span class="mf">8_314.462_618_153_24</span>    <span class="c1"># J/(kmol·K), ideal gaz constant</span>
+<span class="n">P_ref</span> <span class="o">=</span> <span class="mf">101.325e3</span>           <span class="c1"># Pa, atmospheric pressure</span>
+<span class="n">g</span> <span class="o">=</span> <span class="mf">9.8</span>                     <span class="c1"># m/s², gravity</span>
+
+
+<span class="k">def</span> <span class="nf">P_ref</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Atmospheric pressure function of altitude (-500 .. 10000 m)</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="mi">101325</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">2.25577e-5</span> <span class="o">*</span> <span class="n">Z</span><span class="p">)</span><span class="o">**</span><span class="mf">5.2559</span>     <span class="c1"># [Pa]</span>
+
+
+<span class="k">def</span> <span class="nf">pvs</span><span class="p">(</span><span class="n">theta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Saturation vapor pressure as a function of tempetature</span>
+<span class="sd">    theta [°C]</span>
+
+<span class="sd">    Saturation vapor pressure over liquid water, in Pa,</span>
+<span class="sd">    as a function of tempetature θ, in °C</span>
+<span class="sd">    Valid for temperaure range 0 ... 200°C</span>
+<span class="sd">    ASHRAE-01 (2017) eq. (6), p. 1.8</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">T</span> <span class="o">=</span> <span class="n">theta</span> <span class="o">+</span> <span class="mf">273.15</span>      <span class="c1"># [K] Temperature</span>
+    <span class="c1"># pws(T) [Pa] saturation pressure over liquid water</span>
+    <span class="c1"># for temp range [0 200] °C eq. (6)</span>
+    <span class="n">C8</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.800_220_6e3</span>
+    <span class="n">C9</span> <span class="o">=</span> <span class="mf">1.391_499_3e0</span>
+    <span class="n">C10</span> <span class="o">=</span> <span class="o">-</span><span class="mf">4.864_023_9e-2</span>
+    <span class="n">C11</span> <span class="o">=</span> <span class="mf">4.176_476_8e-5</span>
+    <span class="n">C12</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.445_209_3e-8</span>
+    <span class="n">C13</span> <span class="o">=</span> <span class="mf">6.545_967_3e0</span>
+    <span class="n">pws</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span>
+        <span class="n">C8</span> <span class="o">/</span> <span class="n">T</span> <span class="o">+</span> <span class="n">C9</span> <span class="o">+</span> <span class="n">C10</span> <span class="o">*</span> <span class="n">T</span> <span class="o">+</span> <span class="n">C11</span> <span class="o">*</span> <span class="n">T</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">C12</span> <span class="o">*</span> <span class="n">T</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="n">C13</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pws</span>
+
+
+<span class="k">def</span> <span class="nf">density</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">phi</span><span class="p">,</span> <span class="n">Z</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Density as a function of température and humidity ratio</span>
+<span class="sd">    for a given altitude (default 0 m)</span>
+<span class="sd">    theta : temperature [°C]</span>
+<span class="sd">    phi : relative humidity [-]</span>
+<span class="sd">    Z : altitude [m]; default value = 0</span>
+
+<span class="sd">    checked with https://www.omnicalculator.com/physics/air-density</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># vapor pressure as a function of relative humidity ϕ and temperature θ</span>
+    <span class="n">pv</span> <span class="o">=</span> <span class="n">phi</span> <span class="o">*</span> <span class="n">pvs</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>   <span class="c1"># Pa</span>
+
+    <span class="c1"># dry-air partial pressure</span>
+    <span class="n">pda</span> <span class="o">=</span> <span class="n">P_ref</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">-</span> <span class="n">pv</span>     <span class="c1"># Pa, partial presseure dry air</span>
+
+    <span class="n">T</span> <span class="o">=</span> <span class="n">theta</span> <span class="o">+</span> <span class="mf">273.15</span>      <span class="c1"># K, temperature</span>
+    <span class="n">rho</span> <span class="o">=</span> <span class="n">Mda</span> <span class="o">/</span> <span class="n">R</span> <span class="o">*</span> <span class="n">pda</span> <span class="o">/</span> <span class="n">T</span> <span class="o">+</span> <span class="n">Mv</span> <span class="o">/</span> <span class="n">R</span> <span class="o">*</span> <span class="n">pv</span> <span class="o">/</span> <span class="n">T</span>   <span class="c1"># kg/m³, density</span>
+    <span class="k">return</span> <span class="n">rho</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="airflow-network-analysis">
+<h2>Airflow network analysis<a class="headerlink" href="#airflow-network-analysis" title="Permalink to this heading">#</a></h2>
+<p>The airflow network is given in Figure 3. It has 10 flow branches, <span class="math notranslate nohighlight">\(\dot{m}_0\)</span>, <span class="math notranslate nohighlight">\(\dot{m}_1\)</span>, … , <span class="math notranslate nohighlight">\(\dot{m}_9\)</span>, and 4 pressure nodes, <span class="math notranslate nohighlight">\(p_0\)</span>, <span class="math notranslate nohighlight">\(p_1\)</span>, <span class="math notranslate nohighlight">\(p_2\)</span>, <span class="math notranslate nohighlight">\(p_3\)</span> at heights <span class="math notranslate nohighlight">\(z_0\)</span>, <span class="math notranslate nohighlight">\(z_1\)</span>, <span class="math notranslate nohighlight">\(z_2\)</span>, <span class="math notranslate nohighlight">\(z_3\)</span> corresponding to the heights of leakages 0, 1, 2, and 3, respectively.</p>
+<p><img alt="pressure_sources" src="../_images/f07_pressure_sources.svg" /></p>
+<blockquote>
+<div><p>Figure 4. Pressure sources on a branch.</p>
+</div></blockquote>
+<p>The dynamic (wind) pressure, Pa, on branch <span class="math notranslate nohighlight">\(k\)</span> is (Figure 4):</p>
+<div class="math notranslate nohighlight">
+\[P_{d,k} = C_p \frac{1}{2} \rho_o \, v^2\]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C_p\)</span> is the wind pressure coefficient;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho_o\)</span> - outdoor (upstream) air density, kg/m³, depending on outdoor air temperature, <span class="math notranslate nohighlight">\(\theta_o / \mathrm{°C}\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(v\)</span> - wind velocity, m/s.</p></li>
+</ul>
+<p>The upstream static (stack) pressures, Pa, on branch <span class="math notranslate nohighlight">\(k\)</span> is (Figure 4):</p>
+<div class="math notranslate nohighlight">
+\[P_{su,k} = - \rho_i  g  (z_k - z_i) \]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\rho_i\)</span> is the air density af the upstream air (of pressure node <span class="math notranslate nohighlight">\(p_i\)</span>), kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(z_k\)</span> - height of leakage <span class="math notranslate nohighlight">\(k\)</span>, m;</p></li>
+<li><p><span class="math notranslate nohighlight">\(z_i\)</span> - height of upstream node pressure <span class="math notranslate nohighlight">\(p_i\)</span>, m.</p></li>
+</ul>
+<p>The downstream static (stack) pressures, Pa, on branch <span class="math notranslate nohighlight">\(k\)</span> is (Figure 4):</p>
+<div class="math notranslate nohighlight">
+\[P_{sd,k} = - \rho_j  g  (z_k - z_j) \]</div>
+<p>where:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\rho_j\)</span> is the air density af the upstream air (of pressure node <span class="math notranslate nohighlight">\(p_i\)</span>), kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(z_k\)</span> - height of leakage <span class="math notranslate nohighlight">\(k\)</span>, m;</p></li>
+<li><p><span class="math notranslate nohighlight">\(z_j\)</span> - height of upstream node pressure <span class="math notranslate nohighlight">\(p_i\)</span>, m.</p></li>
+</ul>
+<p><strong>Notes:</strong></p>
+<ol class="arabic simple">
+<li><p>Height differences, <span class="math notranslate nohighlight">\((z_k - z_i)\)</span> and <span class="math notranslate nohighlight">\((z_k - z_j)\)</span>, are from the + sign to - sign of the pressure sources.</p></li>
+<li><p>The upstream pressure sources are positive (the mass flow in the source is from - sign to + sign).</p></li>
+<li><p>The downstream pressure source is negative (the mass flow in the source is from + sign to - sign).</p></li>
+</ol>
+<p>In <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), pages 31-32</a>, mass flow coefficients <span class="math notranslate nohighlight">\(C / (\mathrm{kg·s^{-1}·Pa^{-n})})\)</span> are given. They need to be converted into flow coefficients <span class="math notranslate nohighlight">\(K / (\mathrm{m^3·s^{-1}·Pa^{-n})}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[K = C / \rho_{up} \]</div>
+<p>where <span class="math notranslate nohighlight">\(\rho_{up}\)</span> is the upstream air density. Since the air flow directions are not known at the begining of the analysis, two sets of results are given: by considering directions of flow given by arrows in Figure 2 (results in red in Figure 2):</p>
+<p><code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">C</span> <span class="pre">/</span> <span class="pre">np.array([rho_o,</span> <span class="pre">rho_o,</span> <span class="pre">rho_o,</span> <span class="pre">rho_o,</span> <span class="pre">rho_o,</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">rho[0],</span> <span class="pre">rho[1],</span> <span class="pre">rho[2],</span> <span class="pre">rho[0],</span> <span class="pre">rho[1]])</span></code></p>
+<p>and by considering directions of flow given by calculations (results in green in Figure 2):</p>
+<p><code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">C</span> <span class="pre">/</span> <span class="pre">np.array([rho_o,</span> <span class="pre">rho_o,</span> <span class="pre">rho[2],</span> <span class="pre">rho[3],</span> <span class="pre">rho_o,</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">rho[0],</span> <span class="pre">rho[1],</span> <span class="pre">rho[3],</span> <span class="pre">rho[0],</span> <span class="pre">rho[1]])</span></code></p>
+<p>The airflow network analysis is achieved with the functions <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> or <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> from <a class="reference download internal" download="" href="../_downloads/e4cbb7ae60f13bdac333462cf05e9574/dm4bem.py"><span class="xref download myst">dm4bem.py</span></a> module.</p>
+<p>Note that the results (in green in Figure 2) are practically the same as those obtained with COMIS.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># =================================================</span>
+<span class="c1"># Data</span>
+<span class="c1"># =================================================</span>
+
+<span class="c1"># Height of leakage, m</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="c1"># Mass flow coefficient, kg/(s·Paⁿ)</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">,</span> <span class="mf">0.004</span><span class="p">])</span>
+<span class="c1"># Pressure exponent</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">])</span>
+<span class="c1"># Wind pressure coefficient</span>
+<span class="n">Cp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">])</span>
+
+<span class="c1"># Zone</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">18</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mf">17.5</span><span class="p">])</span>                <span class="c1"># °C, temperature</span>
+<span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>                        <span class="c1"># -, relative humidity</span>
+
+<span class="c1"># Outdoor</span>
+<span class="n">theta_o</span> <span class="o">=</span> <span class="mi">10</span>                                        <span class="c1"># °C, temperature</span>
+<span class="n">phi_o</span> <span class="o">=</span> <span class="mi">0</span>                                           <span class="c1"># -, relative humidity</span>
+<span class="n">v</span> <span class="o">=</span> <span class="mf">2.0</span>                                             <span class="c1"># m/s, wind velocity</span>
+
+<span class="c1"># =================================================</span>
+<span class="c1"># Pressures</span>
+<span class="c1"># =================================================</span>
+
+<span class="n">rho</span> <span class="o">=</span> <span class="n">density</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span>
+<span class="n">rho_o</span> <span class="o">=</span> <span class="n">density</span><span class="p">(</span><span class="n">theta_o</span><span class="p">,</span> <span class="n">phi_o</span><span class="p">)</span>
+
+<span class="c1"># Flow coefficients in m³/(s·Paⁿ)</span>
+<span class="c1"># by considering directions of flow given by arrows in Fig. 2</span>
+<span class="n">K</span> <span class="o">=</span> <span class="n">C</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">rho_o</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span>
+                  <span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+
+<span class="c1"># by considering directions of flow given by calculations</span>
+<span class="n">K</span> <span class="o">=</span> <span class="n">C</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">rho_o</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">rho</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">rho_o</span><span class="p">,</span>
+                  <span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+
+<span class="c1"># Static pressures, Pa</span>
+<span class="n">Psu0</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">Psu1</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">Psu2</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">Psu3</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+
+<span class="n">Psu4</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+<span class="n">Psd4</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">Psu5</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">Psd5</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">Psu6</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">Psd6</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">Psu7</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">Psd7</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">Psu8</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">Psd8</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">Psu9</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">Psd9</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+<span class="c1"># Dynamic pressures, Pa</span>
+<span class="n">Pd</span> <span class="o">=</span> <span class="n">Cp</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">rho_o</span> <span class="o">*</span> <span class="n">v</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="c1"># =================================================</span>
+<span class="c1"># Network</span>
+<span class="c1"># =================================================</span>
+<span class="c1"># Incidence matrix (network topology)</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>           <span class="c1"># branch 0</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>           <span class="c1"># branch 1</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>           <span class="c1"># branch 2</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>           <span class="c1"># branch 3</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>           <span class="c1"># branch 4</span>
+    <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>          <span class="c1"># branch 5</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>          <span class="c1"># branch 6</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>          <span class="c1"># branch 7</span>
+    <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>          <span class="c1"># branch 8</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>         <span class="c1"># branch 9</span>
+
+<span class="c1"># Pressure sources</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="n">Pd</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">Psu0</span><span class="p">,</span>           <span class="c1"># branch 0</span>
+    <span class="n">Pd</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">Psu1</span><span class="p">,</span>           <span class="c1"># branch 1</span>
+    <span class="n">Pd</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">Psu2</span><span class="p">,</span>           <span class="c1"># branch 2</span>
+    <span class="n">Pd</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">Psu3</span><span class="p">,</span>           <span class="c1"># branch 3</span>
+    <span class="n">Pd</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">+</span> <span class="n">Psu4</span> <span class="o">-</span> <span class="n">Psd4</span><span class="p">,</span>    <span class="c1"># branch 4</span>
+    <span class="n">Psu5</span> <span class="o">-</span> <span class="n">Psd5</span><span class="p">,</span>            <span class="c1"># branch 5</span>
+    <span class="n">Psu6</span> <span class="o">-</span> <span class="n">Psd6</span><span class="p">,</span>            <span class="c1"># branch 6</span>
+    <span class="n">Psu7</span> <span class="o">-</span> <span class="n">Psd7</span><span class="p">,</span>            <span class="c1"># branch 7</span>
+    <span class="n">Psu8</span> <span class="o">-</span> <span class="n">Psd8</span><span class="p">,</span>            <span class="c1"># branch 8</span>
+    <span class="n">Psu9</span> <span class="o">-</span> <span class="n">Psd9</span><span class="p">,</span>            <span class="c1"># branch 9</span>
+    <span class="p">])</span>
+
+<span class="c1"># Mass flow rate sources in pressure nodes</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="c1"># Initial guess for pressure nodes</span>
+<span class="n">p0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="c1"># Analyse the airflow network </span>
+<span class="n">p</span><span class="p">,</span> <span class="n">m_dot</span><span class="p">,</span> <span class="n">V_dot</span> <span class="o">=</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_least_squares</span><span class="p">(</span>
+    <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+<span class="c1"># or with:</span>
+<span class="c1"># p, m_dot, V_dot = dm4bem.flow_network_fixed_point(</span>
+<span class="c1">#     A, b, f, K, n, rho, rho_o, p0)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Volume flows: </span><span class="si">{</span><span class="p">(</span><span class="n">V_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> m³/h&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_dot</span><span class="si">}</span><span class="s2"> kg/s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pressures: [ -25.1   -60.6   -96.33 -108.43] Pa
+Mass flows: [  79.4    45.91  -21.59 -132.56   28.84   78.45   36.89  -11.61    0.96
+    9.97] kg/h
+Volume flows: [  63.69   36.83  -18.11 -109.15   23.13   64.7    30.64   -9.56    0.79
+    8.28] m³/h
+Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279248e-14] kg/s
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparaison-of-errors-in-mass-balance">
+<h2>Comparaison of errors in mass balance<a class="headerlink" href="#comparaison-of-errors-in-mass-balance" title="Permalink to this heading">#</a></h2>
+<p>The mass balance is checked for the four results: COMIS, CONTAM, BREEZE and this analysis. All results respect the mass balance.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_COMIS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">79.42</span><span class="p">,</span> <span class="mf">45.91</span><span class="p">,</span> <span class="o">-</span><span class="mf">21.62</span><span class="p">,</span> <span class="o">-</span><span class="mf">132.6</span><span class="p">,</span> <span class="mf">28.88</span><span class="p">,</span>
+                    <span class="mf">78.46</span><span class="p">,</span> <span class="mf">36.89</span><span class="p">,</span> <span class="o">-</span><span class="mf">11.65</span><span class="p">,</span> <span class="mf">0.96</span><span class="p">,</span> <span class="mf">9.96</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_COMIS</span><span class="si">}</span><span class="s2"> kg/h in COMIS&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Error in mass balance: [ 7.99360578e-15  2.00000000e-02 -1.00000000e-02 -2.00000000e-02] kg/h in COMIS
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_CONTAM</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">80.45</span><span class="p">,</span> <span class="mf">46.19</span><span class="p">,</span> <span class="o">-</span><span class="mf">22.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">133.4</span><span class="p">,</span> <span class="mf">28.76</span><span class="p">,</span>
+                    <span class="mf">79.53</span><span class="p">,</span> <span class="mf">37.11</span><span class="p">,</span> <span class="o">-</span><span class="mf">12.01</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_CONTAM</span><span class="si">}</span><span class="s2"> kg/h in CONTAM&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Error in mass balance: [ 1.66533454e-15 -1.77635684e-15 -1.77635684e-15 -1.00000000e-02] kg/h in CONTAM
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_BREEZE</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">79.20</span><span class="p">,</span> <span class="mf">46.08</span><span class="p">,</span> <span class="o">-</span><span class="mf">21.60</span><span class="p">,</span> <span class="o">-</span><span class="mf">132.8</span><span class="p">,</span> <span class="mf">29.16</span><span class="p">,</span>
+                    <span class="mf">78.47</span><span class="p">,</span> <span class="mf">36.72</span><span class="p">,</span> <span class="o">-</span><span class="mf">11.52</span><span class="p">,</span> <span class="mf">0.72</span><span class="p">,</span> <span class="mf">10.08</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_BREEZE</span><span class="si">}</span><span class="s2"> kg/h in BREEZE&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Error in mass balance: [ 1.00000000e-02  0.00000000e+00 -1.77635684e-15  3.00000000e-02] kg/h in BREEZE
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">78.71</span><span class="p">,</span> <span class="mf">45.17</span><span class="p">,</span> <span class="o">-</span><span class="mf">21.89</span><span class="p">,</span> <span class="o">-</span><span class="mf">129.66</span><span class="p">,</span> <span class="mf">27.66</span><span class="p">,</span>
+              <span class="mf">77.64</span><span class="p">,</span> <span class="mf">36.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">11.94</span><span class="p">,</span> <span class="mf">1.07</span><span class="p">,</span> <span class="mf">9.94</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Error in mass balance: [-6.88338275e-15  5.32907052e-15 -1.00000000e-02  0.00000000e+00] kg/h
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="zero-pressures">
+<h2>Zero pressures<a class="headerlink" href="#zero-pressures" title="Permalink to this heading">#</a></h2>
+<section id="precision-mass-balance">
+<h3>Precision (mass balance)<a class="headerlink" href="#precision-mass-balance" title="Permalink to this heading">#</a></h3>
+<p>If all pressures are zeros, the mass flow rate needs to be zero. Let’s test the functions <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> or <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> from <a class="reference download internal" download="" href="../_downloads/e4cbb7ae60f13bdac333462cf05e9574/dm4bem.py"><span class="xref download myst">dm4bem.py</span></a> module in this extreme condition.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Analyse the airflow network </span>
+<span class="n">p</span><span class="p">,</span> <span class="n">m_dot</span><span class="p">,</span> <span class="n">V_dot</span> <span class="o">=</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_least_squares</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span>
+        <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">,</span>
+        <span class="n">max_nfev</span><span class="o">=</span><span class="mf">1e4</span>
+        <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_dot</span><span class="si">}</span><span class="s2"> kg/s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pressures: [0. 0. 0. 0.] Pa
+Mass flows: [-0. -0. -0. -0. -0.  0.  0.  0. -0. -0.] kg/h
+Error in mass balance: [-1.22872631e-08 -9.76705945e-09 -1.09777060e-08 -1.20567671e-08] kg/s
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span><span class="p">,</span> <span class="n">m_dot</span><span class="p">,</span> <span class="n">V_dot</span> <span class="o">=</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_fixed_point</span><span class="p">(</span>
+    <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span>
+    <span class="n">omega</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">tol_p</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+    <span class="n">d_floor</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+    <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">p_scale</span><span class="o">=</span><span class="mf">0.5</span>
+    <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pressures: </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> Pa&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mass flows: </span><span class="si">{</span><span class="p">(</span><span class="n">m_dot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error in mass balance: </span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">m_dot</span><span class="si">}</span><span class="s2"> kg/s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pressures: [0. 0. 0. 0.] Pa
+Mass flows: [-0. -0. -0. -0. -0.  0.  0.  0.  0.  0.] kg/h
+Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544005e-10] kg/s
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that the precission of <code class="docutils literal notranslate"><span class="pre">flow_network_fixed_point()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code> in kg/s) is better than that of <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> (admitted tolerance for mass balance, <code class="docutils literal notranslate"><span class="pre">tol_m=1e-7</span></code> in kg/s). The solver <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> fails for <code class="docutils literal notranslate"><span class="pre">tol_m=1e-9</span></code>.</p>
+<p>If in the constitutive equation,</p>
+<div class="math notranslate nohighlight">
+\[ \dot V_{i,j} = K_{i,j} \, \Delta p^n_{i,j} = K_{i,j} \, (p_i - p_j)^n\]</div>
+<p>the flow exponent <span class="math notranslate nohighlight">\(n\)</span> is less than 1, then, when the pressure difference approaches zero, the derivative of the flow rate with respect to pressure difference tends toward infinity, causing numerical instability in methods that use the Jacobian matrix <a class="reference external" href="https://simulationresearch.lbl.gov/modelica/releases/v1.3_build1/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf#1#2#1">(Wetter, 2006)</a>. The standard remedy is to introduce a laminar (linear) relationship in the small pressure difference region so that the derivatives become constants (<a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6476.pdf#18#20#18">Dols, Walton &amp; Denton, 2000)</a>. COMIS version 1.3 employed interpolation of stack pressure in the small pressure difference region to “prevent convergence problems” <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000)</a>.</p>
+<p>This issue is dealt with in <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> by discretisation. In <code class="docutils literal notranslate"><span class="pre">flow_network_least_squares()</span></code> is dealt with by acobian approximation <code class="docutils literal notranslate"><span class="pre">jac='2-point'</span></code> used in <code class="docutils literal notranslate"><span class="pre">dm4bem.scipy.optimize.least_squares()</span></code> which instructs SciPy to estimate this matrix numerically, using finite differences.</p>
+</section>
+<section id="running-time">
+<h3>Running time<a class="headerlink" href="#running-time" title="Permalink to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">timeit</span>
+
+<span class="c1"># Time fixed_point</span>
+<span class="n">t_fp</span> <span class="o">=</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_fixed_point</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">omega</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">tol_p</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span>
+        <span class="n">d_floor</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">p_scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="n">number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
+
+<span class="c1"># Time least_squares</span>
+<span class="n">t_ls</span> <span class="o">=</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">dm4bem</span><span class="o">.</span><span class="n">flow_network_least_squares</span><span class="p">(</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">rho_o</span><span class="p">,</span> <span class="n">p0</span><span class="p">,</span> <span class="n">tol_m</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">,</span> <span class="n">max_nfev</span><span class="o">=</span><span class="mf">1e4</span><span class="p">),</span>
+    <span class="n">number</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fixed point   : </span><span class="si">{</span><span class="n">t_fp</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Least_squares : </span><span class="si">{</span><span class="n">t_ls</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fixed point is </span><span class="si">{</span><span class="n">t_ls</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_fp</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> times faster than least squares.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 5.626e-03 s
+Least_squares : 5.322e-02 s
+Fixed point is 9.5 times faster than least squares.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN51%20APPLICABLE%20VENTILATION%20MODELS.pdf">Orme, M. (1999)</a>. Applicable Models for Ventilation and Air Infiltration Calculations. AIVC Technical Note 51. Cov entry, UK: Air Infiltration and Ventilation Centre.</p></li>
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme, M., &amp; Leksmono, N. (2002)</a>. AIVC Guide 5: Ventilation modelling data guide. International Energy Agency, Air Infiltration Ventilation Center. AIC-GUI, 5.</p></li>
+<li><p><a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, P. (2000)</a>. Multizone Air Flow Modelling (COMIS): Technical Synthesis Report IEA ECBCS Annex 23. Air Infiltration and Ventilation Centre.</p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00043-7">Feustel, H. E. (1999)</a>. COMIS—an international multizone air-flow and contaminant transport model. Energy and Buildings, 30(1), 3-18.</p></li>
+<li><p><a class="reference external" href="https://doi.org/10.6028/NIST.TN.1887r1">Dols, W. S., &amp; Polidoro, B. (2020)</a>. CONTAM User Guide and Program Documentation Version 3.4. Gaithersburg, MD: National Institute of Standards and Technology. Technical Note 1887 Revision 1.</p></li>
+<li><p>BRE (1994). BREEZE 6.0f User Manuel, Building Research Establishment, Watford, UK.</p></li>
+<li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/airbase_7567.pdf">Tuomaala, P. (1993)</a>. New building air flow simulation model: Theoretical basis. Building Services Engineering Research and Technology, 14(4), 151-157.</p></li>
+<li><p><a class="reference external" href="https://simulationresearch.lbl.gov/modelica/releases/v1.3_build1/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf#1#2#1">Wetter, M. (2006)</a>. Multizone airflow model in Modelica. In Proc. of the 5-th International Modelica Conference (Vol. 2, pp. 431-440).</p></li>
+<li><p><a class="reference external" href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6476.pdf#18#20#18">Dols, W. S., Walton, G., &amp; Denton, K. R. (2000)</a>. CONTAMW 1.0 user manual: multizone airflow and contaminant transport analysis software.</p></li>
+<li><p><a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, P. (2000)</a>. Multizone Air Flow Modelling (COMIS): Technical Synthesis Report IEA ECBCS Annex 23. Air Infiltration and Ventilation Centre.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./tutorials"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-errors-in-mass-balance">Comparaison of errors in mass balance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-pressures">Zero pressures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-mass-balance">Precision (mass balance)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Christian Ghiaus
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
