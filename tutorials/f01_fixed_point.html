@@ -448,7 +448,7 @@ document.write(`
 <section id="principle-of-the-method">
 <h2>Principle of the method<a class="headerlink" href="#principle-of-the-method" title="Permalink to this heading">#</a></h2>
 <p>The difficulty in solving the airflow network comes from the dependence of the conductance matrix <span class="math notranslate nohighlight">\(G\)</span> on the unknown pressure differences.</p>
-<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Fixed_point_(mathematics)">fixed-point method</a> implemented in <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.</p>
+<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Fixed_point_(mathematics)">fixed-point method</a> implemented in <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_fixed_point()</span></code> from <a class="reference download internal" download="" href="../_downloads/e4cbb7ae60f13bdac333462cf05e9574/dm4bem.py"><span class="xref download myst">dm4bem.py</span></a> module addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.</p>
 <p>The procedure is:</p>
 <ol class="arabic simple">
 <li><p>Assume initial values for the internal node pressures.</p></li>
@@ -473,7 +473,7 @@ document.write(`
 <p>The algorithm starts with an initial estimate of the node pressures:</p>
 <div class="math notranslate nohighlight">
 \[p^{(0)} = p_0\]</div>
-<p>The initial pressures can be estimated from physical considerations, previous calculations (e.g., by using a linear lodel), or simply assigned reasonable values.</p>
+<p>The initial pressures can be estimated from physical considerations, previous calculations (e.g., by using a linear model), or simply assigned reasonable values.</p>
 </section>
 <section id="forward-and-backward-upstream-density">
 <h2>Forward and backward upstream density<a class="headerlink" href="#forward-and-backward-upstream-density" title="Permalink to this heading">#</a></h2>
@@ -532,7 +532,7 @@ document.write(`
 <p>The new pressure estimate is obtained by solving this system:</p>
 <div class="math notranslate nohighlight">
 \[p_{linear}^{(k+1)} = \left(A^T G^{(k)} A\right)^{-1} \left(A^T G^{(k)} b + f \right)\]</div>
-<p>In the Python implementation, the inverse is not explicitly calculated. Instead, the linear system is solved using:</p>
+<p>In Python implementation, the inverse is not explicitly calculated. Instead, the linear system is solved using:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">M</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">G</span> <span class="o">@</span> <span class="n">A</span>
 <span class="n">rhs</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">G</span> <span class="o">@</span> <span class="n">b</span> <span class="o">+</span> <span class="n">f</span>
 <span class="n">p_linear</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>

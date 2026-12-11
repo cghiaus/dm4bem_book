@@ -4,7 +4,7 @@
 
 The difficulty in solving the airflow network comes from the dependence of the conductance matrix $G$ on the unknown pressure differences.
 
-The [fixed-point method](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) implemented in `dm4bem.flow_network_fixed_point()` addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.
+The [fixed-point method](https://en.wikipedia.org/wiki/Fixed_point_(mathematics)) implemented in `dm4bem.flow_network_fixed_point()` from [dm4bem.py](dm4bem.py) module addresses this difficulty by repeatedly solving a linear system in which the conductances are calculated using the pressure estimates from the preceding iteration.
 
 The procedure is:
 
@@ -27,7 +27,7 @@ The algorithm starts with an initial estimate of the node pressures:
 
 $$p^{(0)} = p_0$$
 
-The initial pressures can be estimated from physical considerations, previous calculations (e.g., by using a linear lodel), or simply assigned reasonable values.
+The initial pressures can be estimated from physical considerations, previous calculations (e.g., by using a linear model), or simply assigned reasonable values.
 
 ## Forward and backward upstream density
 
@@ -100,7 +100,7 @@ The new pressure estimate is obtained by solving this system:
 
 $$p_{linear}^{(k+1)} = \left(A^T G^{(k)} A\right)^{-1} \left(A^T G^{(k)} b + f \right)$$
 
-In the Python implementation, the inverse is not explicitly calculated. Instead, the linear system is solved using:
+In Python implementation, the inverse is not explicitly calculated. Instead, the linear system is solved using:
 
 ```python
 M = A.T @ G @ A
