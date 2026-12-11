@@ -1,6 +1,6 @@
 # Airflow networks analysis: nonlinear least-squares method 
 
-The function `dm4bem.flow_network_least_squares()` [nonlinear least-squares method](https://en.wikipedia.org/wiki/Non-linear_least_squares) to analyse the network by determining the node pressures that minimise the mass-balance residuals.
+The function `dm4bem.flow_network_least_squares()` from [dm4bem.py](dm4bem.py) module uses [nonlinear least-squares method](https://en.wikipedia.org/wiki/Non-linear_least_squares) to analyse the network by determining the node pressures that minimise the mass-balance residuals.
 
 The procedure is:
 
@@ -16,7 +16,7 @@ The procedure is:
 
 The essential difference from the fixed-point method is in step 6. The fixed-point method constructs an equivalent linear system for the pressures and iteratively updates its conductances. Here, the pressure vector is obtained by directly minimising the nonlinear mass-balance residuals.
 
-The following description focuses on the implementation, assuming that the physical principles and the mathematical formulation of airflow networks have already been presented.
+The following description focuses on the implementation, since the physical principles and the mathematical formulation of airflow networks have already been presented.
 
 ## Definition of the mass-balance residuals
 
@@ -252,11 +252,11 @@ $$\dot{m} = \rho_{up} \circ \dot{V}$$
 
 The function returns three vectors:
 
-- $p$: internal node pressures, in Pa;
+- $p$ is the internal node pressures vector, in Pa;
 - $\dot{m}$: branch mass flow rates, in kg/s;
 - $\dot{V}$: branch volumetric flow rates, in m³/s.
 
 
 ## References
 
-Gommers, R., Virtanen, P., Haberland, M., Burovski, E., Reddy, T., Weckesser, W., ... & Striega, K. (2024). scipy/scipy: SciPy 1.15. 0. Zenodo.
+[Gommers, R., Virtanen, P., Haberland, M., Burovski, E., Reddy, T., Weckesser, W., ... & Striega, K. (2024)](https://doi.org/10.5281/zenodo.14552608). scipy/scipy: SciPy 1.15. 0. Zenodo.

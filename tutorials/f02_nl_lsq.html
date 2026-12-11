@@ -443,7 +443,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="airflow-networks-analysis-nonlinear-least-squares-method">
 <h1>Airflow networks analysis: nonlinear least-squares method<a class="headerlink" href="#airflow-networks-analysis-nonlinear-least-squares-method" title="Permalink to this heading">#</a></h1>
-<p>The function <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> <a class="reference external" href="https://en.wikipedia.org/wiki/Non-linear_least_squares">nonlinear least-squares method</a> to analyse the network by determining the node pressures that minimise the mass-balance residuals.</p>
+<p>The function <code class="docutils literal notranslate"><span class="pre">dm4bem.flow_network_least_squares()</span></code> from <a class="reference download internal" download="" href="../_downloads/e4cbb7ae60f13bdac333462cf05e9574/dm4bem.py"><span class="xref download myst">dm4bem.py</span></a> module uses <a class="reference external" href="https://en.wikipedia.org/wiki/Non-linear_least_squares">nonlinear least-squares method</a> to analyse the network by determining the node pressures that minimise the mass-balance residuals.</p>
 <p>The procedure is:</p>
 <ol class="arabic simple">
 <li><p>Construct the forward and backward upstream density vectors.</p></li>
@@ -457,7 +457,7 @@ document.write(`
 <li><p>Calculate the final volumetric and mass flow rates and return them.</p></li>
 </ol>
 <p>The essential difference from the fixed-point method is in step 6. The fixed-point method constructs an equivalent linear system for the pressures and iteratively updates its conductances. Here, the pressure vector is obtained by directly minimising the nonlinear mass-balance residuals.</p>
-<p>The following description focuses on the implementation, assuming that the physical principles and the mathematical formulation of airflow networks have already been presented.</p>
+<p>The following description focuses on the implementation, since the physical principles and the mathematical formulation of airflow networks have already been presented.</p>
 <section id="definition-of-the-mass-balance-residuals">
 <h2>Definition of the mass-balance residuals<a class="headerlink" href="#definition-of-the-mass-balance-residuals" title="Permalink to this heading">#</a></h2>
 <p>The central element of the numerical method is the residual function:</p>
@@ -644,14 +644,14 @@ document.write(`
 \[\dot{m} = \rho_{up} \circ \dot{V}\]</div>
 <p>The function returns three vectors:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(p\)</span>: internal node pressures, in Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span> is the internal node pressures vector, in Pa;</p></li>
 <li><p><span class="math notranslate nohighlight">\(\dot{m}\)</span>: branch mass flow rates, in kg/s;</p></li>
 <li><p><span class="math notranslate nohighlight">\(\dot{V}\)</span>: branch volumetric flow rates, in m³/s.</p></li>
 </ul>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
-<p>Gommers, R., Virtanen, P., Haberland, M., Burovski, E., Reddy, T., Weckesser, W., … &amp; Striega, K. (2024). scipy/scipy: SciPy 1.15. 0. Zenodo.</p>
+<p><a class="reference external" href="https://doi.org/10.5281/zenodo.14552608">Gommers, R., Virtanen, P., Haberland, M., Burovski, E., Reddy, T., Weckesser, W., … &amp; Striega, K. (2024)</a>. scipy/scipy: SciPy 1.15. 0. Zenodo.</p>
 </section>
 </section>
 
