@@ -480,22 +480,22 @@ document.write(`
 <h3>Sources<a class="headerlink" href="#sources" title="Permalink to this heading">#</a></h3>
 <section id="pressure-sources">
 <h4>Pressure sources<a class="headerlink" href="#pressure-sources" title="Permalink to this heading">#</a></h4>
-<p>Pressure sources (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>:</p>
+<p>Pressure sources (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>):</p>
 <ul class="simple">
 <li><p>stack pressure: <span class="math notranslate nohighlight">\(P_s = P_0 - \rho \, g \, z\)</span></p></li>
 <li><p>wind pressure: <span class="math notranslate nohighlight">\(P_w = C_p \frac{1}{2} \rho_o \, v^2\)</span></p></li>
 </ul>
 <p>where:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(P_s\)</span> stack pressure, Pa</p></li>
-<li><p><span class="math notranslate nohighlight">\(P_0\)</span> stack pressure at reference height, Pa</p></li>
-<li><p><span class="math notranslate nohighlight">\(g\)</span> gravitational acceleration, m/s²</p></li>
-<li><p><span class="math notranslate nohighlight">\(\rho\)</span> indoor or outdoor air density, kg/m³</p></li>
-<li><p><span class="math notranslate nohighlight">\(z\)</span> height above the reference level, m</p></li>
-<li><p><span class="math notranslate nohighlight">\(P_w\)</span> wind pressure difference relative to the outdoor pressure in undisturbed flow, Pa</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_s\)</span> stack pressure, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_0\)</span> stack pressure at reference height, Pa;</p></li>
+<li><p><span class="math notranslate nohighlight">\(g\)</span> gravitational acceleration, m/s²;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span> indoor or outdoor air density, kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(z\)</span> height above the reference level, m;</p></li>
+<li><p><span class="math notranslate nohighlight">\(P_w\)</span> wind pressure difference relative to the outdoor pressure in undisturbed flow, Pa;;</p></li>
 <li><p><span class="math notranslate nohighlight">\(C_p\)</span> pressure coefficient, dimensionless</p></li>
-<li><p><span class="math notranslate nohighlight">\(\rho_o\)</span> outside air density, kg/m³</p></li>
-<li><p><span class="math notranslate nohighlight">\(v\)</span> wind speed, m/s</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho_o\)</span> outside air density, kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(v\)</span> wind speed, m/s.</p></li>
 </ul>
 <p><strong>Note</strong>: Whenever possible, the notation for sourses is in upper-case letters (e.g. <span class="math notranslate nohighlight">\(P_s\)</span>, <span class="math notranslate nohighlight">\(P_w\)</span>), and in lower-case letters for the unknowns (e.g.  <span class="math notranslate nohighlight">\(p_i\)</span>). Exceptions are the mass flow rate <span class="math notranslate nohighlight">\(\dot{m}\)</span> and volumetric flow rate <span class="math notranslate nohighlight">\(\dot{V}\)</span> that are always used with these notations.</p>
 </section>
@@ -506,7 +506,7 @@ document.write(`
 </section>
 <section id="constitutive-equation">
 <h3>Constitutive equation<a class="headerlink" href="#constitutive-equation" title="Permalink to this heading">#</a></h3>
-<p>Each opening of a building can be modelled by a <a class="reference external" href="https://en.m.wikipedia.org/wiki/Constitutive_equation">constitutive equation</a> or power law (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>:</p>
+<p>Each opening of a building can be modelled by a <a class="reference external" href="https://en.m.wikipedia.org/wiki/Constitutive_equation">constitutive equation</a> or power law (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>):</p>
 <div class="math notranslate nohighlight">
 \[ \dot V_{i,j} = K_{i,j} \, \Delta p^n_{i,j} = K_{i,j} \, (p_i - p_j)^n\]</div>
 <p>where:</p>
@@ -527,9 +527,9 @@ document.write(`
 \[ \dot m_{i,j} = \rho_i \, \dot V_{i,j}\]</div>
 <p>where:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(\dot m_{i,j}\)</span> mass flow rate of air from control volume <span class="math notranslate nohighlight">\(i\)</span> to control volume <span class="math notranslate nohighlight">\(j\)</span>, kg/s</p></li>
-<li><p><span class="math notranslate nohighlight">\(\rho_i\)</span> air density in control volume <span class="math notranslate nohighlight">\(i\)</span>, kg/m³</p></li>
-<li><p><span class="math notranslate nohighlight">\(\dot V_{i,j}\)</span> volumetric air flow rate from control volume <span class="math notranslate nohighlight">\(i\)</span> to control volume <span class="math notranslate nohighlight">\(j\)</span>, m³/s</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dot m_{i,j}\)</span> mass flow rate of air from control volume <span class="math notranslate nohighlight">\(i\)</span> to control volume <span class="math notranslate nohighlight">\(j\)</span>, kg/s;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho_i\)</span> air density in control volume <span class="math notranslate nohighlight">\(i\)</span>, kg/m³;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dot V_{i,j}\)</span> volumetric air flow rate from control volume <span class="math notranslate nohighlight">\(i\)</span> to control volume <span class="math notranslate nohighlight">\(j\)</span>, m³/s.</p></li>
 </ul>
 <p>In steady-state, the <a class="reference external" href="https://en.m.wikipedia.org/wiki/Conservation_of_mass">mass conservation</a> law states that the algebraic sum of mass flow rates entering in a control volume <span class="math notranslate nohighlight">\(j\)</span> is zero:</p>
 <div class="math notranslate nohighlight">
@@ -563,9 +563,9 @@ equations can be written as</p>
 <p>where:</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(\sum\)</span> is the summation operator;</p></li>
-<li><p><span class="math notranslate nohighlight">\(\dot{m}_i\)</span> are the branch mass flow rates (kg/s);</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dot{m}_i\)</span> are the branch mass flow rates, kg/s;</p></li>
 <li><p><span class="math notranslate nohighlight">\(f_i\)</span> are the imposed mass-flow sources
-at internal nodes (kg/s).</p></li>
+at internal nodes, kg/s.</p></li>
 </ul>
 <p>The balance equations express the fact that air cannot accumulate at a pressure node in a steady-state airflow network.</p>
 </section>
@@ -619,14 +619,13 @@ change sign, causing the flow direction to reverse.</p>
 </tr>
 </tbody>
 </table>
-<p>Here is the explanation formatted in Markdown, with properly rendered mathematical equations:</p>
 </section>
 <section id="flow-coefficient-for-large-openings">
 <h4>Flow coefficient for large openings<a class="headerlink" href="#flow-coefficient-for-large-openings" title="Permalink to this heading">#</a></h4>
-<p>The flow through large openings may be driven by uniform pressure distribution of variable presseure distribution with the height.</p>
+<p>The flow through large openings may be driven by uniform pressure distribution of variable pressure distribution with the height.</p>
 <section id="uniform-pressure-distribution-with-height">
 <h5>Uniform pressure distribution with height<a class="headerlink" href="#uniform-pressure-distribution-with-height" title="Permalink to this heading">#</a></h5>
-<p>For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent
+<p>For large openings, such as fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent
 <span class="math notranslate nohighlight">\(n\)</span> is 0.5 (not the typical 0.65 for cracks), and the flow coefficient <span class="math notranslate nohighlight">\(K_{ij}\)</span> is directly proportional to the opening area.</p>
 <p>The standard orifice equation for turbulent flow is:</p>
 <div class="math notranslate nohighlight">
@@ -637,18 +636,14 @@ and</p>
 \[K_{ij} = C_d \, A \sqrt{\frac{2}{\rho}}\]</div>
 <p>where:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(C_d\)</span>: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window); a common value is 0.65.</p></li>
-<li><p><span class="math notranslate nohighlight">\(A\)</span>: effective open area of the window/door, m².</p></li>
-<li><p><span class="math notranslate nohighlight">\(\rho\)</span>: air density.</p></li>
+<li><p><span class="math notranslate nohighlight">\(C_d\)</span> is the discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window); a common value is 0.65.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> - effective open area of the window or door, m².</p></li>
+<li><p><span class="math notranslate nohighlight">\(\rho\)</span> - air density, kg/m³.</p></li>
 </ul>
-<p>Using standard air density <span class="math notranslate nohighlight">\(\rho = 1.2 \, \mathrm{kg/m}^3\)</span> and <span class="math notranslate nohighlight">\(C_d = 0.65\)</span>, the formula simplifies to:</p>
+<p>Using standard air density <span class="math notranslate nohighlight">\(\rho = 1.2 \, \mathrm{kg/m}^3\)</span> and <span class="math notranslate nohighlight">\(C_d = 0.65\)</span>, the formula for a large opening simplifies to:</p>
 <div class="math notranslate nohighlight">
 \[ K_{i,j} \approx 0.65 \times A \times \sqrt{\frac{2}{1.2}} \approx 0.84 \, A \]</div>
-<p>For a large opening, an estimate is</p>
-<div class="math notranslate nohighlight">
-\[K_{i,j} \approx 0.84 \times A\]</div>
 <p>with units m³/(s·Pa⁰·⁵).</p>
-<p>For example, a window with an open area of <span class="math notranslate nohighlight">\(1 \mathrm{ m}^2\)</span> would have a flow coefficient <span class="math notranslate nohighlight">\(K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5}).\)</span></p>
 </section>
 <section id="variable-pressure-distribution-with-height">
 <h5>Variable pressure distribution with height<a class="headerlink" href="#variable-pressure-distribution-with-height" title="Permalink to this heading">#</a></h5>
@@ -691,12 +686,12 @@ from <span class="math notranslate nohighlight">\(j\)</span> to <span class="mat
 <p>where <span class="math notranslate nohighlight">\(\rho_{up,ij}\)</span> is the density at the
 upstream end of the branch.</p>
 <p>This distinction is particularly important when a branch connects  environments with different air densities.</p>
-<p>In the Python implementation, the upstream density is selected according to the sign of the branch pressure difference. The code stores two possible densities for each branch, <code class="docutils literal notranslate"><span class="pre">rho_forward</span></code> and <code class="docutils literal notranslate"><span class="pre">rho_backward</span></code>, corresponding to the two possible flow directions, and selects the appropriate one during each iteration.</p>
+<p>In Python implementation, the upstream density is selected according to the sign of the branch pressure difference. The code stores two possible densities for each branch, <code class="docutils literal notranslate"><span class="pre">rho_forward</span></code> and <code class="docutils literal notranslate"><span class="pre">rho_backward</span></code>, corresponding to the two possible flow directions, and selects the appropriate one during each iteration.</p>
 </section>
 </section>
 <section id="pressure-sources-and-flow-sources">
 <h2>Pressure sources and flow sources<a class="headerlink" href="#pressure-sources-and-flow-sources" title="Permalink to this heading">#</a></h2>
-<p>An airflow is driven by imposed pressure differences and imposed mass flows.</p>
+<p>An airflow is driven by imposed pressure differences and imposed mass flow rates.</p>
 <section id="id1">
 <h3>Pressure sources<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
 <p>Pressure sources contribute to the pressure difference across a branch
@@ -713,7 +708,7 @@ pressure at a particular façade location is commonly expressed as</p>
 <li><p><span class="math notranslate nohighlight">\(\rho_e\)</span> is the outdoor air density, kg/m³;</p></li>
 <li><p><span class="math notranslate nohighlight">\(v\)</span> is the wind velocity, m/s.</p></li>
 </ul>
-<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, M. W. (1996)</a> give wind pressure coeffients for the four facades of a building as a function of wind angle for different heights of the building and exposers</p>
+<p>The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono, 2002</a>, Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf">Liddament, 1996</a>) give wind pressure coeffcients for the four facades of a building as a function of wind angle for different heights of the building and exposers.</p>
 <p><img alt="wind_angle" src="../_images/f00_wind_angle.png" /></p>
 <blockquote>
 <div><p>Figure 1. Wind angle for Tables 2 and 3.</p>
@@ -821,7 +816,7 @@ pressure at a particular façade location is commonly expressed as</p>
 <td class="text-center"><p>-0.6</p></td>
 <td class="text-center"><p>-0.6</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>Roof (10-30° pitch)</p></td>
+<tr class="row-odd"><td class="text-left"><p>Roof (10° - 30° pitch)</p></td>
 <td class="text-left"><p>Front</p></td>
 <td class="text-right"><p></p></td>
 <td class="text-center"><p>-0.4</p></td>
@@ -998,7 +993,7 @@ pressure at a particular façade location is commonly expressed as</p>
 <td class="text-center"><p>-0.4</p></td>
 <td class="text-center"><p>-0.5</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>Roof (10-30° pitch)</p></td>
+<tr class="row-odd"><td class="text-left"><p>Roof (10° - 30° pitch)</p></td>
 <td class="text-left"><p>Front</p></td>
 <td class="text-right"><p></p></td>
 <td class="text-center"><p>-0.3</p></td>
@@ -1073,7 +1068,7 @@ pressure at a particular façade location is commonly expressed as</p>
 </tbody>
 </table>
 <p><strong>Static pressure</strong></p>
-<p>The hydrostatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
+<p>The hstatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
 between a reference height and a height <span class="math notranslate nohighlight">\(z\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[p_{static}(z) = -\rho g z\]</div>
@@ -1084,21 +1079,21 @@ between a reference height and a height <span class="math notranslate nohighligh
 <li><p><span class="math notranslate nohighlight">\(z\)</span> is the vertical coordinate measured relative to the reference
 level, m.</p></li>
 </ul>
-<p>When indoor and outdoor air densities differ, the hydrostatic pressure distributions also differ. This produces the <a class="reference external" href="https://en.wikipedia.org/wiki/Stack_effect">stack effect</a>, which can drive infiltration and exfiltration even in the absence of wind.</p>
+<p>When indoor and outdoor air densities differ, the static pressure distributions also differ. This produces the <a class="reference external" href="https://en.wikipedia.org/wiki/Stack_effect">stack effect</a>, which can drive infiltration and exfiltration even in the absence of wind.</p>
 <p><strong>Combined pressure sources</strong></p>
 <p>The pressure sources acting on a branch can combine wind and static
-pressure contributions. Their algebraic sum is represented by the branch pressure-source <span class="math notranslate nohighlight">\(b\)</span>. The <a class="reference external" href="https://en.wikipedia.org/wiki/Passive_sign_convention">sign of each source</a> depends on the orientation assigned to the mass flow of the branch:</p>
+pressure contributions. Their algebraic sum is represented by the branch pressure-source <span class="math notranslate nohighlight">\(b\)</span>. The <a class="reference external" href="https://en.wikipedia.org/wiki/Passive_sign_convention">sign of each pressure source</a> depends on the orientation assigned to the mass flow of the branch:</p>
 <ul class="simple">
-<li><p>if the flow is from <span class="math notranslate nohighlight">\(-\)</span> to <span class="math notranslate nohighlight">\(+\)</span> of the source, then the source is positif;</p></li>
+<li><p>if the flow is from <span class="math notranslate nohighlight">\(-\)</span> to <span class="math notranslate nohighlight">\(+\)</span> of the source, then the source is positive;</p></li>
 <li><p>if the flow is from <span class="math notranslate nohighlight">\(+\)</span> to <span class="math notranslate nohighlight">\(-\)</span> of the source, then the source is negative.</p></li>
 </ul>
 </section>
 <section id="id2">
 <h3>Flow sources<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h3>
-<p>Flow sources, <span class="math notranslate nohighlight">\(f\)</span>, represent imposed mass flows at pressure nodes (such as mechanical ventilation extraction or supply ventilation).</p>
+<p>Flow sources, <span class="math notranslate nohighlight">\(f\)</span>, represent imposed mass flows at pressure nodes (such as mechanical ventilation extraction or supply).</p>
 <p>If the mechanical ventilation flow is specified as a volumetric  rate, then it needs to be converted into a mass-flow source using
 the indoor or outdoor air density for the extraction and supply, respectively.</p>
-<p>The sign convention must be consistent with the mass balance equation: extraction is represented by a positive sink contribution in the balance equation, while supply is represented by a negative sink contribution.</p>
+<p>The sign convention must be consistent with the mass balance equation: supply is represented by a positive sink contribution in the balance equation, while extraction is represented by a negative sink contribution.</p>
 </section>
 </section>
 <section id="graph-representation-of-the-airflow-network">
@@ -1162,12 +1157,12 @@ proportional to the pressure difference across it. The proportionality coefficie
 <p>The conductance matrix <span class="math notranslate nohighlight">\(G\)</span> is diagonal:</p>
 <div class="math notranslate nohighlight">
 \[G = \operatorname{diag}(G_1, G_2, \ldots, G_B)\]</div>
-<p>Its diagonal elements have units of kg/(s·Pa).</p>
+<p>with units of kg/(s·Pa).</p>
 <p>The mass-flow vector can then be expressed as</p>
 <div class="math notranslate nohighlight">
 \[\dot{m} = G \Delta p\]</div>
 <p>Unlike a linear network, the airflow conductance changes with the pressure difference and can also change when the flow
-direction reverses and a different upstream density applies.</p>
+direction reverses because a different upstream density applies.</p>
 </section>
 <section id="complete-matrix-formulation">
 <h3>Complete matrix formulation<a class="headerlink" href="#complete-matrix-formulation" title="Permalink to this heading">#</a></h3>

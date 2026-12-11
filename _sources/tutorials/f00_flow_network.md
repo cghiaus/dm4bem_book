@@ -7,20 +7,20 @@ This chapter deals with modeling airflow using flow networks, which are similar 
 ### Sources
 #### Pressure sources
 
-Pressure sources ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf):
+Pressure sources ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf)):
 - stack pressure: $P_s = P_0 - \rho \, g \, z$
 - wind pressure: $P_w = C_p \frac{1}{2} \rho_o \, v^2$
 
 where:
-- $P_s$ stack pressure, Pa
-- $P_0$ stack pressure at reference height, Pa
-- $g$ gravitational acceleration, m/s²
-- $\rho$ indoor or outdoor air density, kg/m³
-- $z$ height above the reference level, m
-- $P_w$ wind pressure difference relative to the outdoor pressure in undisturbed flow, Pa
+- $P_s$ stack pressure, Pa;
+- $P_0$ stack pressure at reference height, Pa;
+- $g$ gravitational acceleration, m/s²;
+- $\rho$ indoor or outdoor air density, kg/m³;
+- $z$ height above the reference level, m;
+- $P_w$ wind pressure difference relative to the outdoor pressure in undisturbed flow, Pa;;
 - $C_p$ pressure coefficient, dimensionless
-- $\rho_o$ outside air density, kg/m³
-- $v$ wind speed, m/s
+- $\rho_o$ outside air density, kg/m³;
+- $v$ wind speed, m/s.
 
 __Note__: Whenever possible, the notation for sourses is in upper-case letters (e.g. $P_s$, $P_w$), and in lower-case letters for the unknowns (e.g.  $p_i$). Exceptions are the mass flow rate $\dot{m}$ and volumetric flow rate $\dot{V}$ that are always used with these notations.
 
@@ -29,7 +29,7 @@ Flow sources inject a controlled volumetric airflow rate into the control volume
 
 ### Constitutive equation
 
-Each opening of a building can be modelled by a [constitutive equation](https://en.m.wikipedia.org/wiki/Constitutive_equation) or power law ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf):
+Each opening of a building can be modelled by a [constitutive equation](https://en.m.wikipedia.org/wiki/Constitutive_equation) or power law ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf)):
 
 $$ \dot V_{i,j} = K_{i,j} \, \Delta p^n_{i,j} = K_{i,j} \, (p_i - p_j)^n$$
 
@@ -50,9 +50,9 @@ Mass air flow rate from control volume $i$ to control volume $j$ is:
 $$ \dot m_{i,j} = \rho_i \, \dot V_{i,j}$$
 
 where:
-- $\dot m_{i,j}$ mass flow rate of air from control volume $i$ to control volume $j$, kg/s 
-- $\rho_i$ air density in control volume $i$, kg/m³
-- $\dot V_{i,j}$ volumetric air flow rate from control volume $i$ to control volume $j$, m³/s
+- $\dot m_{i,j}$ mass flow rate of air from control volume $i$ to control volume $j$, kg/s;
+- $\rho_i$ air density in control volume $i$, kg/m³;
+- $\dot V_{i,j}$ volumetric air flow rate from control volume $i$ to control volume $j$, m³/s.
 
 In steady-state, the [mass conservation](https://en.m.wikipedia.org/wiki/Conservation_of_mass) law states that the algebraic sum of mass flow rates entering in a control volume $j$ is zero:
 
@@ -89,9 +89,9 @@ $$\sum \dot{m}_i + f_i = 0$$
 where:
 
 -   $\sum$ is the summation operator;
--   $\dot{m}_i$ are the branch mass flow rates (kg/s);
+-   $\dot{m}_i$ are the branch mass flow rates, kg/s;
 -   $f_i$ are the imposed mass-flow sources
-    at internal nodes (kg/s).
+    at internal nodes, kg/s.
 
 The balance equations express the fact that air cannot accumulate at a pressure node in a steady-state airflow network.
 
@@ -134,15 +134,13 @@ The values for unit of surface area of the flow coefficient $K_{ij}$ for windows
 | 4     | 0.139                                |
 
 
-Here is the explanation formatted in Markdown, with properly rendered mathematical equations:
-
 #### Flow coefficient for large openings
 
-The flow through large openings may be driven by uniform pressure distribution of variable presseure distribution with the height.
+The flow through large openings may be driven by uniform pressure distribution of variable pressure distribution with the height.
 
 ##### Uniform pressure distribution with height 
 
-For large openings like fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent 
+For large openings, such as fully open windows or doors, the flow is typically turbulent and behaves like flow through a thin-plate orifice. In this case, the pressure exponent 
 $n$ is 0.5 (not the typical 0.65 for cracks), and the flow coefficient $K_{ij}$ is directly proportional to the opening area.
 
 The standard orifice equation for turbulent flow is:
@@ -155,21 +153,16 @@ and
 $$K_{ij} = C_d \, A \sqrt{\frac{2}{\rho}}$$
 
 where:
-- $C_d$: discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window); a common value is 0.65.
-- $A$: effective open area of the window/door, m².
-- $\rho$: air density.
+- $C_d$ is the discharge coefficient (dimensionless). For a sharp-edged thin-plate orifice (like a typical open window); a common value is 0.65.
+- $A$ - effective open area of the window or door, m².
+- $\rho$ - air density, kg/m³.
 
-Using standard air density $\rho = 1.2 \, \mathrm{kg/m}^3$ and $C_d = 0.65$, the formula simplifies to:
+Using standard air density $\rho = 1.2 \, \mathrm{kg/m}^3$ and $C_d = 0.65$, the formula for a large opening simplifies to:
 
 $$ K_{i,j} \approx 0.65 \times A \times \sqrt{\frac{2}{1.2}} \approx 0.84 \, A $$
 
-For a large opening, an estimate is
-
-$$K_{i,j} \approx 0.84 \times A$$
-
 with units m³/(s·Pa⁰·⁵).
 
-For example, a window with an open area of $1 \mathrm{ m}^2$ would have a flow coefficient $K \approx 0.84 \, \mathrm{m^3/(s·Pa}^{0.5}) = 3024 \, \mathrm{m^3/(h·Pa}^{0.5}).$
 
 ##### Variable pressure distribution with height
 
@@ -218,11 +211,11 @@ upstream end of the branch.
 
 This distinction is particularly important when a branch connects  environments with different air densities.
 
-In the Python implementation, the upstream density is selected according to the sign of the branch pressure difference. The code stores two possible densities for each branch, `rho_forward` and `rho_backward`, corresponding to the two possible flow directions, and selects the appropriate one during each iteration.
+In Python implementation, the upstream density is selected according to the sign of the branch pressure difference. The code stores two possible densities for each branch, `rho_forward` and `rho_backward`, corresponding to the two possible flow directions, and selects the appropriate one during each iteration.
 
 ## Pressure sources and flow sources
 
-An airflow is driven by imposed pressure differences and imposed mass flows.
+An airflow is driven by imposed pressure differences and imposed mass flow rates.
 
 ### Pressure sources
 
@@ -243,7 +236,7 @@ where:
 -   $\rho_e$ is the outdoor air density, kg/m³;
 -   $v$ is the wind velocity, m/s.
 
-The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 [Liddament, M. W. (1996)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf) give wind pressure coeffients for the four facades of a building as a function of wind angle for different heights of the building and exposers
+The wind pressure coefficient depends on the building geometry, wind direction, and position on the façade. It can be positive or negative, representing positive or suction pressure relative to the reference outdoor pressure ([Orme & Leksmono, 2002](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), Appendix F; EN 1991-1-4 (2005)). Tables 2 and 3 ([Liddament, 1996](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf)) give wind pressure coeffcients for the four facades of a building as a function of wind angle for different heights of the building and exposers.
 
 ![wind_angle](../figures/f00_wind_angle.png)
 > Figure 1. Wind angle for Tables 2 and 3.
@@ -260,7 +253,7 @@ The wind pressure coefficient depends on the building geometry, wind direction, 
 | Roof (<10° pitch) | Front || -0.8 | -0.7 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.7 |
 |          | Rear || -0.4 | -0.5 | -0.6 | -0.7 | -0.8 | -0.7 | -0.6 | -0.5 |
 | Average | | | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 | -0.6 |
-| Roof (10-30° pitch) | Front || -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
+| Roof (10° - 30° pitch) | Front || -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
 |         | Rear || -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
 | Average | | | -0.4 | -0.5 | -0.6 | -0.5 | -0.4 | -0.5 | -0.6 | -0.5 |
 | Roof (>30° pitch) | Front | | 0.3 | -0.4 | -0.6 | -0.4 | -0.5 | -0.4 | -0.6 | -0.4 |
@@ -279,7 +272,7 @@ The wind pressure coefficient depends on the building geometry, wind direction, 
 | Roof (<10° pitch) | Front | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
 | | Rear | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
 | Average | | | -0.5 | -0.5 | -0.4 | -0.5 | -0.5 | -0.5 | -0.4 | -0.5 |
-| Roof (10-30° pitch) | Front | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
+| Roof (10° - 30° pitch) | Front | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
 | | Rear | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
 | Average | | | -0.3 | -0.4 | -0.5 | -0.4 | -0.3 | -0.4 | -0.5 | -0.4 |
 | Roof (>30° pitch) | Front | | 0.25 | -0.3 | -0.5 | -0.3 | -0.4 | -0.3 | -0.5 | -0.3 |
@@ -288,7 +281,7 @@ The wind pressure coefficient depends on the building geometry, wind direction, 
 
 **Static pressure**
 
-The hydrostatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
+The hstatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
 between a reference height and a height $z$ is
 
 $$p_{static}(z) = -\rho g z$$
@@ -300,24 +293,24 @@ where:
 - $z$ is the vertical coordinate measured relative to the reference
     level, m.
 
-When indoor and outdoor air densities differ, the hydrostatic pressure distributions also differ. This produces the [stack effect](https://en.wikipedia.org/wiki/Stack_effect), which can drive infiltration and exfiltration even in the absence of wind.
+When indoor and outdoor air densities differ, the static pressure distributions also differ. This produces the [stack effect](https://en.wikipedia.org/wiki/Stack_effect), which can drive infiltration and exfiltration even in the absence of wind.
 
 **Combined pressure sources**
 
 The pressure sources acting on a branch can combine wind and static
-pressure contributions. Their algebraic sum is represented by the branch pressure-source $b$. The [sign of each source](https://en.wikipedia.org/wiki/Passive_sign_convention) depends on the orientation assigned to the mass flow of the branch:
+pressure contributions. Their algebraic sum is represented by the branch pressure-source $b$. The [sign of each pressure source](https://en.wikipedia.org/wiki/Passive_sign_convention) depends on the orientation assigned to the mass flow of the branch:
 
-- if the flow is from $-$ to $+$ of the source, then the source is positif;
+- if the flow is from $-$ to $+$ of the source, then the source is positive;
 - if the flow is from $+$ to $-$ of the source, then the source is negative.
 
 ### Flow sources
 
-Flow sources, $f$, represent imposed mass flows at pressure nodes (such as mechanical ventilation extraction or supply ventilation).
+Flow sources, $f$, represent imposed mass flows at pressure nodes (such as mechanical ventilation extraction or supply).
 
 If the mechanical ventilation flow is specified as a volumetric  rate, then it needs to be converted into a mass-flow source using
 the indoor or outdoor air density for the extraction and supply, respectively.
 
-The sign convention must be consistent with the mass balance equation: extraction is represented by a positive sink contribution in the balance equation, while supply is represented by a negative sink contribution.
+The sign convention must be consistent with the mass balance equation: supply is represented by a positive sink contribution in the balance equation, while extraction is represented by a negative sink contribution.
 
 
 ## Graph representation of the airflow network
@@ -393,14 +386,14 @@ The conductance matrix $G$ is diagonal:
 
 $$G = \operatorname{diag}(G_1, G_2, \ldots, G_B)$$
 
-Its diagonal elements have units of kg/(s·Pa).
+with units of kg/(s·Pa).
 
 The mass-flow vector can then be expressed as
 
 $$\dot{m} = G \Delta p$$
 
 Unlike a linear network, the airflow conductance changes with the pressure difference and can also change when the flow
-direction reverses and a different upstream density applies.
+direction reverses because a different upstream density applies.
 
 ### Complete matrix formulation
 
