@@ -422,7 +422,10 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-fixed-point-and-least-squares">Comparaison of fixed-point and least-squares</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-in-mass-balance">Error in mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
@@ -710,7 +713,7 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </div>
 </div>
 </div>
-<p><strong>Note</strong>: The function <code class="docutils literal notranslate"><span class="pre">dm4bem.static_pressure()</span></code> calculates the static pressures upstream and downstream the conductances, <span class="math notranslate nohighlight">\(P_{su}\)</span> and <span class="math notranslate nohighlight">\(P_{sd}\)</span>:, which, our example are:</p>
+<p><strong>Note</strong>: The function <code class="docutils literal notranslate"><span class="pre">dm4bem.static_pressure()</span></code> calculates the static pressures upstream and downstream the conductances, <span class="math notranslate nohighlight">\(P_{su}\)</span> and <span class="math notranslate nohighlight">\(P_{sd}\)</span>, which, for our example are:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Static pressures, Pa</span>
 <span class="n">Psu</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z_b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">Psu</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_o</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">z_b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -731,6 +734,40 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 <span class="n">Psd</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_n</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z_b</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">-</span> <span class="n">z_n</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 </pre></div>
 </div>
+<section id="airflow-traversing-the-zones-and-the-building">
+<h3>Airflow traversing the zones and the building<a class="headerlink" href="#airflow-traversing-the-zones-and-the-building" title="Permalink to this heading">#</a></h3>
+<p>Comparison of results obtained with differentnsofwares are is given by <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren (2000), pages 12-13</a></p>
+<p>The flows traversing each zone is half of the sum of all flows entering and leaving the zone.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_dot_in</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">@</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m_dot</span><span class="p">)</span>   <span class="c1"># kg/s</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Flows traversing the zones: </span><span class="si">{</span><span class="p">(</span><span class="mi">3600</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m_dot_in</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flows traversing the zones: [ 79.4   46.87  21.59 144.18] kg/h
+</pre></div>
+</div>
+</div>
+</div>
+<p>The airflow rate traversing the building is calculating by first making the sum of all flows from outside to inside of the building through the outdoor walls (that have only one non-zero element in incidence matrix <span class="math notranslate nohighlight">\(A\)</span>). Then,  the flow traversing the building is the sum of the flows entering (&gt; 0) or exiting (&lt; 0) the building.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Flow from outside to inside</span>
+<span class="n">m_dot_out_in</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">))</span> <span class="o">*</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">m_dot</span>
+<span class="n">m_dot_bldg</span> <span class="o">=</span> <span class="n">m_dot_out_in</span><span class="p">[</span><span class="n">m_dot_out_in</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Flow traversing the building: </span><span class="si">{</span><span class="p">(</span><span class="mi">3600</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m_dot_bldg</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flow traversing the building: 125.31 kg/h
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="comparaison-of-fixed-point-and-least-squares">
 <h2>Comparaison of fixed-point and least-squares<a class="headerlink" href="#comparaison-of-fixed-point-and-least-squares" title="Permalink to this heading">#</a></h2>
@@ -838,9 +875,9 @@ Error in mass balance for fixed-point: [ 1.60827129e-10 -1.22213351e-12  5.81934
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.812e-03 s
-Least_squares : 1.573e-02 s
-Fixed point is 2.0 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.963e-03 s
+Least_squares : 1.659e-02 s
+Fixed point is 2.1 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -868,9 +905,9 @@ Fixed point is 2.0 times faster than least squares.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.593e-03 s
-Least_squares : 1.589e-02 s
-Fixed point is 6.1 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.662e-03 s
+Least_squares : 1.383e-02 s
+Fixed point is 5.2 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1022,9 +1059,9 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.491e-03 s
-Least_squares : 4.568e-02 s
-Fixed point is 18.3 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.548e-03 s
+Least_squares : 5.081e-02 s
+Fixed point is 19.9 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1116,7 +1153,10 @@ Fixed point is 18.3 times faster than least squares.
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-fixed-point-and-least-squares">Comparaison of fixed-point and least-squares</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-in-mass-balance">Error in mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
