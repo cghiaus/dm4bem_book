@@ -248,6 +248,16 @@ The upstream density can differ between strips because their flow directions can
 
 The strip approach is particularly useful because it retains the same mathematical structure for cracks, windows and doors, while accounting for the specific physics of large openings.
 
+## Limitations
+
+The airflow netowrk model lacks wind effect algorithms for large openings, causing systematic underestimation of external opening flow under wind conditions ([Fürbringer, Roulet, Borchiellini, 1996](https://infoscience.epfl.ch/server/api/core/bitstreams/0a142d67-3e6b-495a-a573-23613a27ac0d/content#11#21#11)). 
+
+Concerning turbulence and inertia effects, network models fail to account for turbulence-induced additional flow and inertial forces in single-sided ventilation ([Dascalaki et al., 1999](https://doi.org/10.1016/S0378-7788(98)00050-4).
+
+There is substantial uncertainty in discharge coefficient values: $C_d$ values for large openings vary widely (0.25  –0.75), lacking general determination methods ([Feustel, Raynor-Hoosen, 1990](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN29%20FUNDAMENTALS%20OF%20COMIS.PDF?utm_source=chatgpt.com#page=59)). 
+
+Regarding spatial resolution, these models assume perfect mixing within zones and cannot provide velocity distribution near openings, requiring coupling with CFD for detailed flow field prediction ([Ndione, Yoshino & Mochida, 2008](https://doi.org/10.3130/jaabe.7.125)).
+
 ## References
 
 1. [CONTAM (2020)](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf) User Manual — Multizone Airflow and Contaminant Transport Analysis, National Institute of Standards and Technology (NIST).
@@ -255,3 +265,6 @@ The strip approach is particularly useful because it retains the same mathematic
 3. [Walton, G. N. (1989)](https://www.aivc.org/sites/default/files/airbase_3537.pdf) Airflow network models for element-based building airflow modeling.
 4. [Feustel, H. E., & Raynor-Hoosen, A. (1990)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN29%20FUNDAMENTALS%20OF%20COMIS.PDF?utm_source=chatgpt.com#page=59). Fundamentals of the multizone air flow model-COMIS. Technical Note 29, AIVC .
 5. [Energyplus (2015)](https://bigladdersoftware.com/epx/docs/8-3/engineering-reference/airflownetwork-model.html) AirflowNetwork Model. Engineering Reference.
+6. [Fürbringer, J.M., Roulet, C.A., Borchiellini, R. (1996)](https://infoscience.epfl.ch/server/api/core/bitstreams/0a142d67-3e6b-495a-a573-23613a27ac0d/content#11#21#11). Annex 23 Multizone air flow modelling. Final reposrt. Evaluation of COMIS. Appendices. IEA-ECB.
+7. [Dascalaki, E., Santamouris, M., Bruant, M., Balaras, C. A., Bossaer, A., Ducarme, D., & Wouters, P. (1999)](https://doi.org/10.1016/S0378-7788(98)00050-4). Modeling large openings with COMIS. Energy and Buildings, 30(1), 105-115.
+8. [Ndione, J., Yoshino, H., & Mochida, A. (2008)](https://doi.org/10.3130/jaabe.7.125). New method of coupling multizone and CFD for building simulation. Journal of Asian Architecture and Building Engineering, 7(1), 125-129.

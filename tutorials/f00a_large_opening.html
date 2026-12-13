@@ -430,6 +430,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-values-should-be-used-for-c-d-and-n">What values should be used for <span class="math notranslate nohighlight">\(C_d\)</span> and <span class="math notranslate nohighlight">\(n\)</span>?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-example-an-open-door">Numerical example: an open door</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation-for-airflow-network-model">Recommendation for airflow-network model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
             </nav>
@@ -687,6 +688,13 @@ A^T\dot m + f = 0,
 <p>The upstream density can differ between strips because their flow directions can differ.</p>
 <p>The strip approach is particularly useful because it retains the same mathematical structure for cracks, windows and doors, while accounting for the specific physics of large openings.</p>
 </section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Permalink to this heading">#</a></h2>
+<p>The airflow netowrk model lacks wind effect algorithms for large openings, causing systematic underestimation of external opening flow under wind conditions (<a class="reference external" href="https://infoscience.epfl.ch/server/api/core/bitstreams/0a142d67-3e6b-495a-a573-23613a27ac0d/content#11#21#11">Fürbringer, Roulet, Borchiellini, 1996</a>).</p>
+<p>Concerning turbulence and inertia effects, network models fail to account for turbulence-induced additional flow and inertial forces in single-sided ventilation (<a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00050-4">Dascalaki et al., 1999</a>.</p>
+<p>There is substantial uncertainty in discharge coefficient values: <span class="math notranslate nohighlight">\(C_d\)</span> values for large openings vary widely (0.25  –0.75), lacking general determination methods (<a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN29%20FUNDAMENTALS%20OF%20COMIS.PDF?utm_source=chatgpt.com#page=59">Feustel, Raynor-Hoosen, 1990</a>).</p>
+<p>Regarding spatial resolution, these models assume perfect mixing within zones and cannot provide velocity distribution near openings, requiring coupling with CFD for detailed flow field prediction (<a class="reference external" href="https://doi.org/10.3130/jaabe.7.125">Ndione, Yoshino &amp; Mochida, 2008</a>).</p>
+</section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
 <ol class="arabic simple">
@@ -695,6 +703,9 @@ A^T\dot m + f = 0,
 <li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/airbase_3537.pdf">Walton, G. N. (1989)</a> Airflow network models for element-based building airflow modeling.</p></li>
 <li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN29%20FUNDAMENTALS%20OF%20COMIS.PDF?utm_source=chatgpt.com#page=59">Feustel, H. E., &amp; Raynor-Hoosen, A. (1990)</a>. Fundamentals of the multizone air flow model-COMIS. Technical Note 29, AIVC .</p></li>
 <li><p><a class="reference external" href="https://bigladdersoftware.com/epx/docs/8-3/engineering-reference/airflownetwork-model.html">Energyplus (2015)</a> AirflowNetwork Model. Engineering Reference.</p></li>
+<li><p><a class="reference external" href="https://infoscience.epfl.ch/server/api/core/bitstreams/0a142d67-3e6b-495a-a573-23613a27ac0d/content#11#21#11">Fürbringer, J.M., Roulet, C.A., Borchiellini, R. (1996)</a>. Annex 23 Multizone air flow modelling. Final reposrt. Evaluation of COMIS. Appendices. IEA-ECB.</p></li>
+<li><p><a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00050-4">Dascalaki, E., Santamouris, M., Bruant, M., Balaras, C. A., Bossaer, A., Ducarme, D., &amp; Wouters, P. (1999)</a>. Modeling large openings with COMIS. Energy and Buildings, 30(1), 105-115.</p></li>
+<li><p><a class="reference external" href="https://doi.org/10.3130/jaabe.7.125">Ndione, J., Yoshino, H., &amp; Mochida, A. (2008)</a>. New method of coupling multizone and CFD for building simulation. Journal of Asian Architecture and Building Engineering, 7(1), 125-129.</p></li>
 </ol>
 </section>
 </section>
@@ -772,6 +783,7 @@ A^T\dot m + f = 0,
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-values-should-be-used-for-c-d-and-n">What values should be used for <span class="math notranslate nohighlight">\(C_d\)</span> and <span class="math notranslate nohighlight">\(n\)</span>?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-example-an-open-door">Numerical example: an open door</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation-for-airflow-network-model">Recommendation for airflow-network model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>
