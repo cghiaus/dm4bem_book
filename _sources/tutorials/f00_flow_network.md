@@ -4,6 +4,8 @@ This chapter deals with modeling airflow using flow networks, which are similar 
 
 ## Summary of theory
 
+In airflow networks models, the building is abstracted as a collection of "zones" (such as rooms) connected by airflow paths (such as cracks, doors and windows, ducts).
+
 ### Sources
 #### Pressure sources
 

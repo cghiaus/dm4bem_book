@@ -476,6 +476,7 @@ document.write(`
 <p>This chapter deals with modeling airflow using flow networks, which are similar to the thermal networks presented in the section  on <a class="reference external" href="https://cghiaus.github.io/dm4bem_book/tutorials/T01_Heat_transfer.html">Thermal networks for heat transfer</a>. These networks are oriented weighted graphs that have conductances and pressure sources on branches and flow sources in nodes. This section addresses only steady-state flow networks. What is specific to aeraulic networks is that the constitutive equations are (generally) non-linear and relate volumetric flow to pressure drop, while the balance equations are based on mass conservation. Since mass flow rate is related to volumetric flow through density, and the density is that of the upstream air—which generally differs from the density of the downstream air—changing the direction of flows changes the values of the mass flow rates (it is not simply a change of sign).</p>
 <section id="summary-of-theory">
 <h2>Summary of theory<a class="headerlink" href="#summary-of-theory" title="Permalink to this heading">#</a></h2>
+<p>In airflow networks models, the building is abstracted as a collection of “zones” (such as rooms) connected by airflow paths (such as cracks, doors and windows, ducts).</p>
 <section id="sources">
 <h3>Sources<a class="headerlink" href="#sources" title="Permalink to this heading">#</a></h3>
 <section id="pressure-sources">
