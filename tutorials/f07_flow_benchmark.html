@@ -754,18 +754,113 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Flow from outside to inside</span>
-<span class="n">m_dot_out_in</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">))</span> <span class="o">*</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">m_dot</span>
-<span class="n">m_dot_bldg</span> <span class="o">=</span> <span class="n">m_dot_out_in</span><span class="p">[</span><span class="n">m_dot_out_in</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">m_dot_out_in</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">))</span> <span class="o">*</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m_dot</span><span class="p">)</span>
+<span class="n">m_dot_bldg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">m_dot_out_in</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Flow traversing the building: </span><span class="si">{</span><span class="p">(</span><span class="mi">3600</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m_dot_bldg</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flow traversing the building: 125.31 kg/h
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flow traversing the building: 154.15 kg/h
 </pre></div>
 </div>
 </div>
 </div>
+<blockquote>
+<div><p>Table 1. Total outgoing airflow rates calculated using a standards set of input data  (<a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000, Table 6.3, page 12</a>).</p>
+</div></blockquote>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Model</p></th>
+<th class="head text-left"><p>Zone A (kg/h)</p></th>
+<th class="head text-left"><p>Zone B (kg/h)</p></th>
+<th class="head text-left"><p>Zone C (kg/h)</p></th>
+<th class="head text-left"><p>Zone D (kg/h)</p></th>
+<th class="head text-left"><p>Total Building (kg/h)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>COMIS</strong></p></td>
+<td class="text-left"><p>79.42</p></td>
+<td class="text-left"><p>46.85</p></td>
+<td class="text-left"><p>21.62</p></td>
+<td class="text-left"><p>144.25</p></td>
+<td class="text-left"><p>154.20</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>BREEZE</strong></p></td>
+<td class="text-left"><p>79.20</p></td>
+<td class="text-left"><p>46.80</p></td>
+<td class="text-left"><p>21.60</p></td>
+<td class="text-left"><p>144.32</p></td>
+<td class="text-left"><p>154.40</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>CONTAM93</strong></p></td>
+<td class="text-left"><p>80.45</p></td>
+<td class="text-left"><p>47.11</p></td>
+<td class="text-left"><p>22.01</p></td>
+<td class="text-left"><p>145.41</p></td>
+<td class="text-left"><p>155.40</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>MZAP</strong></p></td>
+<td class="text-left"><p>79.43</p></td>
+<td class="text-left"><p>46.87</p></td>
+<td class="text-left"><p>21.64</p></td>
+<td class="text-left"><p>144.27</p></td>
+<td class="text-left"><p>154.20</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>dm4bem</strong></p></td>
+<td class="text-left"><p>79.40</p></td>
+<td class="text-left"><p>46.87</p></td>
+<td class="text-left"><p>21.59</p></td>
+<td class="text-left"><p>144.18</p></td>
+<td class="text-left"><p>154.15</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>Table 2. Total outgoing airflow rates obtained by different users with same data (<a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000, Table 6.4, page 13</a>).</p>
+</div></blockquote>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Model</p></th>
+<th class="head text-left"><p>Zone A (kg/h)</p></th>
+<th class="head text-left"><p>Zone B (kg/h)</p></th>
+<th class="head text-left"><p>Zone C (kg/h)</p></th>
+<th class="head text-left"><p>Zone D (kg/h)</p></th>
+<th class="head text-left"><p>Total Building (kg/h)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>COMIS</strong></p></td>
+<td class="text-left"><p>78.94</p></td>
+<td class="text-left"><p>45.72</p></td>
+<td class="text-left"><p>24.19</p></td>
+<td class="text-left"><p>145.52</p></td>
+<td class="text-left"><p>155.16</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>ESP</strong></p></td>
+<td class="text-left"><p>78.73</p></td>
+<td class="text-left"><p>46.48</p></td>
+<td class="text-left"><p>21.49</p></td>
+<td class="text-left"><p>143.03</p></td>
+<td class="text-left"><p>152.93</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>VENCON</strong></p></td>
+<td class="text-left"><p>80.50</p></td>
+<td class="text-left"><p>44.24</p></td>
+<td class="text-left"><p>22.10</p></td>
+<td class="text-left"><p>145.55</p></td>
+<td class="text-left"><p>155.56</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>dm4bem</strong></p></td>
+<td class="text-left"><p>79.40</p></td>
+<td class="text-left"><p>46.87</p></td>
+<td class="text-left"><p>21.59</p></td>
+<td class="text-left"><p>144.18</p></td>
+<td class="text-left"><p>154.15</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="comparaison-of-fixed-point-and-least-squares">
 <h2>Comparaison of fixed-point and least-squares<a class="headerlink" href="#comparaison-of-fixed-point-and-least-squares" title="Permalink to this heading">#</a></h2>
@@ -873,11 +968,9 @@ Error in mass balance for fixed-point: [ 1.60827129e-10 -1.22213351e-12  5.81934
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.983e-03 s
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Least_squares : 1.541e-02 s
-Fixed point is 1.9 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 8.512e-03 s
+Least_squares : 1.263e-02 s
+Fixed point is 1.5 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -905,9 +998,9 @@ Fixed point is 1.9 times faster than least squares.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.656e-03 s
-Least_squares : 1.322e-02 s
-Fixed point is 5.0 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.635e-03 s
+Least_squares : 1.453e-02 s
+Fixed point is 5.5 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1059,9 +1152,9 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.375e-03 s
-Least_squares : 4.747e-02 s
-Fixed point is 20.0 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.622e-03 s
+Least_squares : 4.906e-02 s
+Fixed point is 18.7 times faster than least squares.
 </pre></div>
 </div>
 </div>
