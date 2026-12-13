@@ -253,4 +253,5 @@ The strip approach is particularly useful because it retains the same mathematic
 1. [CONTAM (2020)](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf) User Manual — Multizone Airflow and Contaminant Transport Analysis, National Institute of Standards and Technology (NIST).
 2. [Allard, F., & Utsumi, Y. (1992)](https://www.aivc.org/sites/default/files/airbase_5719.pdf) Airflow through large openings. Energy and buildings, 18(2), 133-145.
 3. [Walton, G. N. (1989)](https://www.aivc.org/sites/default/files/airbase_3537.pdf) Airflow network models for element-based building airflow modeling.
-4. [Energyplus (2015)](https://bigladdersoftware.com/epx/docs/8-3/engineering-reference/airflownetwork-model.html) AirflowNetwork Model. Engineering Reference.
+4. [Feustel, H. E., & Raynor-Hoosen, A. (1990)](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN29%20FUNDAMENTALS%20OF%20COMIS.PDF?utm_source=chatgpt.com#page=59). Fundamentals of the multizone air flow model-COMIS. Technical Note 29, AIVC .
+5. [Energyplus (2015)](https://bigladdersoftware.com/epx/docs/8-3/engineering-reference/airflownetwork-model.html) AirflowNetwork Model. Engineering Reference.
