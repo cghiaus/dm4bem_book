@@ -24,8 +24,10 @@ where:
 
 __Note__: Whenever possible, the notation for sourses is in upper-case letters (e.g. $P_s$, $P_w$), and in lower-case letters for the unknowns (e.g.  $p_i$). Exceptions are the mass flow rate $\dot{m}$ and volumetric flow rate $\dot{V}$ that are always used with these notations.
 
+Wind pressure coefficients $C_p$ may be found in literature (e.g., [Liddament, 1996, pages 258-261](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf), [Orme & Leksmono, 2002, pages 63-66](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf), EN 1991-1-4:2005 standard).
+
 #### Flow sources
-Flow sources inject a controlled volumetric airflow rate into the control volume, as is the case in [balanced mechanical ventilation systems](https://en.m.wikipedia.org/wiki/Ventilation_(architecture)).
+Flow sources inject a controlled volumetric airflow rate into the control volume, as is the case in [balanced mechanical ventilation systems](https://en.m.wikipedia.org/wiki/Ventilation_(architecture)). Basic models treat mechanical ventilation as a fixed flow rate. More precise models treat the fan and duct system as another pathway where pressure and flow interact [Liddament, 1996, page 233](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf)).
 
 ### Constitutive equation
 
@@ -41,7 +43,7 @@ where:
 - $K_{i,j}$ flow coefficient, m³/(s·Paⁿ).
 
 The values of the pressure exponent $n$ and flow coefficient $K_{i,j}$ can be obtained experimentally by using the [blower door](https://en.wikipedia.org/wiki/Blower_door) test presented in section [Blower door building air leakage test
-](https://cghiaus.github.io/dm4bem_book/tutorials/f08_Blow_door.html). Standard values of permeabilities are given by regulations (e.g., [Orme & Leksmono, 2002, pages 58-60](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf)).
+](https://cghiaus.github.io/dm4bem_book/tutorials/f08_Blow_door.html). Standard values of permeabilities are given by regulations (e.g., [Orme & Leksmono, 2002, pages 58-60](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf),  [Liddament, 1996, pages 252-256](https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf), EN 12207:2016 standard).
 
 ### Mass conservation equation
 
@@ -281,7 +283,7 @@ The wind pressure coefficient depends on the building geometry, wind direction, 
 
 **Static pressure**
 
-The hstatic pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
+The static pressure variation with height results from the weight of the air column. For a constant density, the pressure variation
 between a reference height and a height $z$ is
 
 $$p_{static}(z) = -\rho g z$$
