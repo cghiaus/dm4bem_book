@@ -735,8 +735,9 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </section>
 <section id="airflow-traversing-the-zones-and-the-building">
 <h2>Airflow traversing the zones and the building<a class="headerlink" href="#airflow-traversing-the-zones-and-the-building" title="Permalink to this heading">#</a></h2>
-<p>Comparison of results obtained with differentnsofwares are is given by <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren (2000), pages 12-13</a></p>
-<p>The flows traversing each zone is half of the sum of all flows entering and leaving the zone.</p>
+<p>Comparison of results obtained with different sofwares are is given by <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren (2000), pages 12-13</a></p>
+<p>The algebraic sum of mass flow rates for each zone est <span class="math notranslate nohighlight">\(A^T \dot{m}.\)</span> The total (absolute) sum of all flows related to a node, <span class="math notranslate nohighlight">\(\left | A^T\right | \left | \dot{m} \right |\)</span> is twice the sum of entering flows (which is equal to the sum of leaving flows).
+The flows traversing each zone is half of the sum of all flows entering and leaving the zone.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_dot_in</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">@</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m_dot</span><span class="p">)</span>   <span class="c1"># kg/s</span>
@@ -750,7 +751,7 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </div>
 </div>
 </div>
-<p>The airflow rate traversing the building is calculating by first making the sum of all flows from outside to inside of the building through the outdoor walls (that have only one non-zero element in incidence matrix <span class="math notranslate nohighlight">\(A\)</span>). Then,  the flow traversing the building is the sum of the flows entering (&gt; 0) or exiting (&lt; 0) the building.</p>
+<p>The total (absolute) sum of airflow rate traversing the building is calculating by first making the sum of all flows through the outdoor walls (rows that have only one non-zero element in incidence matrix <span class="math notranslate nohighlight">\(A\)</span>). Then, <code class="docutils literal notranslate"><span class="pre">sum(A.T)</span></code> yields zeros for the flows through indoor walls (which have a -1 and a +1 on the correcponding rows of <span class="math notranslate nohighlight">\(A\)</span>). The flow traversing the building is the sum of the flows entering (&gt; 0) or leaving (&lt; 0) the building, <span class="math notranslate nohighlight">\(\left |\mathrm{sum}(A^T) \circ A^T\right | \left | \dot{m} \right |.\)</span> <code class="docutils literal notranslate"><span class="pre">sum(A.T)</span></code> results in a vector containing the sum of columns of <span class="math notranslate nohighlight">\(A^T\)</span> (or the rows of <span class="math notranslate nohighlight">\(A\)</span>). The operation <code class="docutils literal notranslate"><span class="pre">sum(A.T)</span> <span class="pre">*</span> <span class="pre">A.T</span></code> multiplies each column of <span class="math notranslate nohighlight">\(A^T\)</span> with the corresponding element of vector <code class="docutils literal notranslate"><span class="pre">sum(A.T)</span></code> (which is -1 or 1 for the outdoor walls and 0 for the indoor walls).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Flow from outside to inside</span>
@@ -861,6 +862,19 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </tr>
 </tbody>
 </table>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m_dot_out_z</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">@</span> <span class="n">m_dot</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Flow through façade for each zone: </span><span class="si">{</span><span class="p">(</span><span class="mi">3600</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m_dot_out_z</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2"> kg/h&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Flow through façade for each zone: [  79.4    45.91  -21.59 -103.73] kg/h
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="comparaison-of-fixed-point-and-least-squares">
 <h2>Comparaison of fixed-point and least-squares<a class="headerlink" href="#comparaison-of-fixed-point-and-least-squares" title="Permalink to this heading">#</a></h2>
@@ -968,9 +982,9 @@ Error in mass balance for fixed-point: [ 1.60827129e-10 -1.22213351e-12  5.81934
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 8.164e-03 s
-Least_squares : 1.631e-02 s
-Fixed point is 2.0 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.907e-03 s
+Least_squares : 1.639e-02 s
+Fixed point is 2.1 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -998,9 +1012,9 @@ Fixed point is 2.0 times faster than least squares.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.798e-03 s
-Least_squares : 1.324e-02 s
-Fixed point is 4.7 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.569e-03 s
+Least_squares : 1.568e-02 s
+Fixed point is 6.1 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1152,9 +1166,9 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.606e-03 s
-Least_squares : 4.921e-02 s
-Fixed point is 18.9 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.511e-03 s
+Least_squares : 5.363e-02 s
+Fixed point is 21.4 times faster than least squares.
 </pre></div>
 </div>
 </div>
