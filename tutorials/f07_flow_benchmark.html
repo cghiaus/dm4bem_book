@@ -422,10 +422,8 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-fixed-point-and-least-squares">Comparaison of fixed-point and least-squares</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-in-mass-balance">Error in mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
@@ -734,8 +732,9 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 <span class="n">Psd</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">rho_n</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="n">z_b</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">-</span> <span class="n">z_n</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 </pre></div>
 </div>
+</section>
 <section id="airflow-traversing-the-zones-and-the-building">
-<h3>Airflow traversing the zones and the building<a class="headerlink" href="#airflow-traversing-the-zones-and-the-building" title="Permalink to this heading">#</a></h3>
+<h2>Airflow traversing the zones and the building<a class="headerlink" href="#airflow-traversing-the-zones-and-the-building" title="Permalink to this heading">#</a></h2>
 <p>Comparison of results obtained with differentnsofwares are is given by <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren (2000), pages 12-13</a></p>
 <p>The flows traversing each zone is half of the sum of all flows entering and leaving the zone.</p>
 <div class="cell docutils container">
@@ -767,7 +766,6 @@ Error in mass balance: [ 4.46746589e-14 -3.40439482e-16  1.61676228e-15 -4.58279
 </div>
 </div>
 </div>
-</section>
 </section>
 <section id="comparaison-of-fixed-point-and-least-squares">
 <h2>Comparaison of fixed-point and least-squares<a class="headerlink" href="#comparaison-of-fixed-point-and-least-squares" title="Permalink to this heading">#</a></h2>
@@ -875,9 +873,11 @@ Error in mass balance for fixed-point: [ 1.60827129e-10 -1.22213351e-12  5.81934
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.963e-03 s
-Least_squares : 1.659e-02 s
-Fixed point is 2.1 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.983e-03 s
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Least_squares : 1.541e-02 s
+Fixed point is 1.9 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -905,9 +905,9 @@ Fixed point is 2.1 times faster than least squares.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.662e-03 s
-Least_squares : 1.383e-02 s
-Fixed point is 5.2 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.656e-03 s
+Least_squares : 1.322e-02 s
+Fixed point is 5.0 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1059,9 +1059,9 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.548e-03 s
-Least_squares : 5.081e-02 s
-Fixed point is 19.9 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.375e-03 s
+Least_squares : 4.747e-02 s
+Fixed point is 20.0 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1153,10 +1153,8 @@ Fixed point is 19.9 times faster than least squares.
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#density-of-moist-air">Density of moist air</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-network-analysis">Airflow network analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#airflow-traversing-the-zones-and-the-building">Airflow traversing the zones and the building</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparaison-of-fixed-point-and-least-squares">Comparaison of fixed-point and least-squares</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-in-mass-balance">Error in mass balance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-time">Running time</a></li>
