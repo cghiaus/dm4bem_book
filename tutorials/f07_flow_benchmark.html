@@ -450,7 +450,7 @@ document.write(`
 <h1>Benchmark<a class="headerlink" href="#benchmark" title="Permalink to this heading">#</a></h1>
 <p><a class="reference external" href="https://mybinder.org/v2/gh/cghiaus/dm4bem_book/HEAD?labpath=%2Ftutorials%2Ff07_flow_benchmark.ipynb"><img alt="Binder" src="https://mybinder.org/badge_logo.svg" /></a></p>
 <p>An example of the input data and the results of airflow rates is given in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), pages 31-32</a>, for a three-storey building with a stairway (Figures 1 and 2). The leakage paths are modeled with power laws with mass flow coefficients <span class="math notranslate nohighlight">\(C\)</span> and flow exponents <span class="math notranslate nohighlight">\(n\)</span>. Wind pressure coefficients, <span class="math notranslate nohighlight">\(C_p\)</span>, are given for external openings. Atmospheric pressure is at sea level, 101325 Pa, outdoor air temperature is 10 °C and the undisturbed wind speed is 2 m·s⁻¹. Both indoor and outdoor humidity ratios are zero (dry air) in order to obtain identical air densities in all models. Results found with COMIS (<a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, 2000</a>, <a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00043-7">Feustel, 1999</a>), CONTAM (<a class="reference external" href="https://doi.org/10.6028/NIST.TN.1887r1">Dols &amp; Polidoro 2020</a>) and BREEZE (BRE, 1994) are reported (Figure 2).</p>
-<p>Hereafter, the airflow air network is presented and analysed. The obtained results are compared with those presented in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 15, page 32</a>.</p>
+<p>Hereafter, the airflow air network is presented and analysed. The obtained results are compared with those presented in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 15, page 32</a>. Similar comparison is given by <a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren (2000), pages 12-13</a></p>
 <p><img alt="data" src="../_images/f07_AIVC_data.svg" /></p>
 <blockquote>
 <div><p>Figure 1. Model data given in <a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme &amp; Leksmono (2002), Fig. 15, page 32</a>.</p>
@@ -838,9 +838,9 @@ Error in mass balance for fixed-point: [ 1.60827129e-10 -1.22213351e-12  5.81934
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 8.096e-03 s
-Least_squares : 1.384e-02 s
-Fixed point is 1.7 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 7.812e-03 s
+Least_squares : 1.573e-02 s
+Fixed point is 2.0 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -868,9 +868,9 @@ Fixed point is 1.7 times faster than least squares.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.733e-03 s
-Least_squares : 1.577e-02 s
-Fixed point is 5.8 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.593e-03 s
+Least_squares : 1.589e-02 s
+Fixed point is 6.1 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1022,9 +1022,9 @@ Error in mass balance: [-3.47070482e-10 -3.44702612e-10 -3.56876464e-10 -7.04544
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.439e-03 s
-Least_squares : 4.804e-02 s
-Fixed point is 19.7 times faster than least squares.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fixed point   : 2.491e-03 s
+Least_squares : 4.568e-02 s
+Fixed point is 18.3 times faster than least squares.
 </pre></div>
 </div>
 </div>
@@ -1036,7 +1036,7 @@ Fixed point is 19.7 times faster than least squares.
 <ol class="arabic simple">
 <li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Technotes/TN51%20APPLICABLE%20VENTILATION%20MODELS.pdf">Orme, M. (1999)</a>. Applicable Models for Ventilation and Air Infiltration Calculations. AIVC Technical Note 51. Cov entry, UK: Air Infiltration and Ventilation Centre.</p></li>
 <li><p><a class="reference external" href="https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/Ventilation%20Modelling%20Data%20Guide_web.pdf">Orme, M., &amp; Leksmono, N. (2002)</a>. AIVC Guide 5: Ventilation modelling data guide. International Energy Agency, Air Infiltration Ventilation Center. AIC-GUI, 5.</p></li>
-<li><p><a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, P. (2000)</a>. Multizone Air Flow Modelling (COMIS): Technical Synthesis Report IEA ECBCS Annex 23. Air Infiltration and Ventilation Centre.</p></li>
+<li><p><a class="reference external" href="https://www.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf">Warren, P. (2000)</a>. Multizone Air Flow Modelling (COMIS): Technical Synthesis Report IEA ECBCS Annex 23. Air Infiltration and Ventilation Centre. ISBN 1902177 155</p></li>
 <li><p><a class="reference external" href="https://doi.org/10.1016/S0378-7788(98)00043-7">Feustel, H. E. (1999)</a>. COMIS—an international multizone air-flow and contaminant transport model. Energy and Buildings, 30(1), 3-18.</p></li>
 <li><p><a class="reference external" href="https://doi.org/10.6028/NIST.TN.1887r1">Dols, W. S., &amp; Polidoro, B. (2020)</a>. CONTAM User Guide and Program Documentation Version 3.4. Gaithersburg, MD: National Institute of Standards and Technology. Technical Note 1887 Revision 1.</p></li>
 <li><p>BRE (1994). BREEZE 6.0f User Manuel, Building Research Establishment, Watford, UK.</p></li>
